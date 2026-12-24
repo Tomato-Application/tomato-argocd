@@ -1,0 +1,24 @@
+# Local credentials and cluster access
+.kube/
+.kubeconfig
+*.kubeconfig
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Rendered secret material
+secrets/
+**/secrets/*.yaml
+**/secrets/*.yml
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
