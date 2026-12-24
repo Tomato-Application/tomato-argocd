@@ -27,7 +27,7 @@ Pin versions. Review release notes and CRD changes before upgrade. Keep the prio
 
 - Helm chart: `argo/argo-cd` **10.20.12** (candidate pinned using the project-wide one-version-down policy; 10.20.13 is the latest release as of 2026-12-24).
 - Argo CD application: **v3.6.6** (the application version packaged by chart 10.20.12).
-- Kubernetes compatibility: Argo CD 3.6's upstream tested-version matrix includes Kubernetes 1.36; the chart metadata declares Kubernetes `>=1.25.0-0`.
+- Kubernetes compatibility: chart metadata declares Kubernetes `>=1.25.0-0`. This is only the chart's declared minimum; the official Argo CD support matrix and the exact 3.6.6 release notes still need review against EKS Kubernetes 1.36 before installation.
 - Chart source: community-maintained `argoproj/argo-helm`.
 
 This is the selected dev bootstrap candidate, not an installation authorization. Before installation, review the 10.20.12 chart values and rendered manifests, then finalize private server exposure, authentication/SSO, RBAC, repository authentication, TLS, resource sizing and HA settings. Keep the EKS API and Argo CD UI/API private.
