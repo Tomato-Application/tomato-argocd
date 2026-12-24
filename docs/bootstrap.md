@@ -11,7 +11,7 @@ Install the first Argo CD instance and connect it to this repository. This is a 
 - The EKS API endpoint remains private-only.
 - The operator is connected through the approved private administrative path (currently SSM to the bastion).
 - `kubectl` context, AWS identity, account, region and cluster name have been verified.
-- Argo CD chart version is selected and pinned after reviewing upstream release notes and Kubernetes 1.36 compatibility.
+- The dev candidate is pinned to Helm chart `argo/argo-cd` **10.20.12**, packaging Argo CD **v3.6.6**. Official Argo CD documentation lists Kubernetes 1.36 as tested with Argo CD 3.6. This verifies Kubernetes-version compatibility, not the remaining installation configuration.
 - Required repository access method is selected. Do not place GitHub credentials in this repository.
 
 ## Verify target before installation
@@ -29,18 +29,20 @@ kubectl get namespaces
 
 Confirm `endpointPublic` is false and `endpointPrivate` is true. Do not proceed if the context/account/cluster is unexpected.
 
-## Install method
+## Install method — remaining approval gates
 
-The chart version is intentionally not hard-coded in this skeleton. The project `tomato-infrastructure/docs/version-matrix.md` explicitly requires the Argo CD chart version to be an explicit input and pinned after upstream release-note and Kubernetes 1.36 compatibility review.
+Kubernetes 1.36 compatibility is verified for Argo CD 3.6 by the official tested-Kubernetes matrix. The exact chart candidate remains 10.20.12 / Argo CD v3.6.6.
 
 Before installation:
-1. Review the official Argo CD Helm chart documentation and release notes.
-2. Select an exact chart version and record the selection in `platform/argocd/README.md`.
-3. Review the required namespace, CRDs, RBAC, service exposure and resource requests.
-4. Keep the Argo CD UI/API private. Do not create a public load balancer.
-5. Use a controlled, reproducible Helm installation procedure. Record the exact command and values in the component README after validation.
+1. Inspect the exact 10.20.12 chart package, default values, CRDs and rendered manifests. Do not rely only on the chart's declared minimum Kubernetes version.
+2. Approve the Argo CD server service type and private operator access method. Do not create a public load balancer or public EKS endpoint.
+3. Select authentication/SSO, RBAC and initial administrator access controls.
+4. Select repository authentication for this private repository and the approved secret-delivery mechanism. Never commit tokens, deploy keys or private keys.
+5. Decide TLS handling, resource requests/limits and whether the dev installation requires HA.
+6. Review the v3.6.6 bundled Helm 4.3.3 behavior: external `$ref` references in Helm `values.schema.json` are not resolved. Test relevant chart schemas/rendering; do not globally disable schema validation as an unreviewed workaround.
+7. Record the approved values and exact reproducible install/upgrade commands in `platform/argocd/` before installing.
 
-No Helm installation command is included yet because the chart version and exposure/authentication configuration have not been approved.
+No Helm installation command is included yet because the above operational choices and exact chart rendering review remain open.
 
 ## Bootstrap root Application
 
