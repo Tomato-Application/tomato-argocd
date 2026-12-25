@@ -9,6 +9,7 @@ spec:
   description: Tomato dev platform controllers
   sourceRepos:
     - https://aws.github.io/eks-charts
+    - https://github.com/Tomato-Application/tomato-argocd
   destinations:
     - server: https://kubernetes.default.svc
       namespace: kube-system
