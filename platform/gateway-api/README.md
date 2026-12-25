@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install the standard Kubernetes Gateway API CRDs and the AWS Load Balancer Controller (LBC) Gateway API extension CRDs, then register the ALB GatewayClass used by the Tomato platform and application gateways.
+Install the standard Kubernetes Gateway API L7 CRDs required by AWS Load Balancer Controller (Gateway, GatewayClass, HTTPRoute, GRPCRoute and ReferenceGrant) and the LBC Gateway API extension CRDs, then register the ALB GatewayClass used by the Tomato platform and application gateways.
 
 ## Pinned compatibility
 
