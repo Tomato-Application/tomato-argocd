@@ -1,0 +1,7 @@
+clusterName: tomato-dev
+region: us-east-1
+vpcId: vpc-062effac1d7f5e73c
+replicaCount: 2
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller

@@ -1,19 +1,24 @@
 # AWS Load Balancer Controller
 
 ## Purpose
-Creates and manages AWS load balancers for Kubernetes Services and Ingress resources.
+Creates and manages AWS load balancers for Kubernetes Services and Ingress resources. Tomato keeps AWS IAM and Pod Identity prerequisites in Terraform and the controller/chart configuration in Argo CD.
 
-## Prerequisites
-- Dedicated least-privilege IAM policy and role; choose the approved EKS Pod Identity or IRSA integration.
-- Subnet discovery tags and security-group/network rules reviewed against Terraform outputs.
-- DNS, certificate and ingress exposure requirements approved.
-- Exact chart/controller versions checked for EKS Kubernetes 1.36.
+## Dev baseline
+- Helm chart/controller: `3.6.3` (pinned; aligned with the IAM policy revision and the AWS EKS installation guidance reviewed for this deployment).
+- Helm repository: `https://aws.github.io/eks-charts`.
+- Cluster: `tomato-dev`, region `us-east-1`, VPC `vpc-062effac1d7f5e73c`.
+- Namespace: `kube-system`.
+- Service account: `aws-load-balancer-controller`, created by the Helm chart and mapped to the Terraform-managed EKS Pod Identity association.
+- Environment values: `values-dev.yaml`; consumed by the Application in `clusters/dev/aws-load-balancer-controller.yaml`.
 
-## Setup
-Pin the Helm chart version. Keep environment-specific values separate. Configure cluster name, region, VPC and service account identity from verified environment configuration; do not guess them or commit credentials.
+## Ownership and prerequisites
+- Terraform owns the dedicated IAM policy/role and EKS Pod Identity association.
+- Argo CD owns the controller Helm release and Kubernetes service account.
+- Public subnets carry `kubernetes.io/role/elb=1`; private subnets carry `kubernetes.io/role/internal-elb=1`. Verify live tags before changing subnet discovery.
+- DNS, ACM certificate, CloudFront/WAF integration and the separate platform/application gateway routing remain governed by the project architecture; this controller installation alone does not create those traffic paths.
 
 ## Validate
-Create a controlled test Ingress/Service in dev, inspect controller logs/events and verify the expected AWS resources and security boundaries.
+Confirm the Argo CD Application is Synced/Healthy, the controller Deployment is available, and controller logs show successful Pod Identity credential resolution. Then create a controlled dev-only test Ingress/Service after the platform gateway design and security-group boundaries are reviewed. Verify the resulting AWS resources and routing before exposing application hosts.
 
 ## Upgrade/rollback
-Review CRD and webhook changes before upgrade. Keep chart version and values pinned; document resource cleanup before removing the controller.
+Keep chart version and values pinned. Review upstream release notes and IAM policy changes together. Helm upgrades do not automatically update all CRDs; apply the matching upstream CRD updates through a reviewed GitOps change before upgrading when required. Roll back by reverting the Git change and checking AWS resources before removing the controller.
