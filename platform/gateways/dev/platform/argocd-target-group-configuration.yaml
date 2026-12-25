@@ -15,4 +15,5 @@ spec:
       healthCheckProtocol: HTTPS
       healthCheckPath: /healthz
       healthCheckPort: traffic-port
-      successCodes: "200"
+      matcher:
+        httpCode: "200"
