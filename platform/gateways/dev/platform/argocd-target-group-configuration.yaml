@@ -1,0 +1,18 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: argocd-server
+  namespace: argocd
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: argocd-server
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTPS
+    healthCheckConfig:
+      healthCheckProtocol: HTTPS
+      healthCheckPath: /healthz
+      healthCheckPort: traffic-port
+      successCodes: "200"
