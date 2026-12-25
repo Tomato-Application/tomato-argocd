@@ -4,5 +4,7 @@ metadata:
   name: aws-alb
   labels:
     app.kubernetes.io/part-of: tomato-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   controllerName: gateway.k8s.aws/alb
