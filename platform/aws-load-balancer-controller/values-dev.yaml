@@ -5,3 +5,8 @@ replicaCount: 2
 serviceAccount:
   create: true
   name: aws-load-balancer-controller
+controllerConfig:
+  featureGates:
+    ALBGatewayAPI: true
+deploymentAnnotations:
+  argocd.argoproj.io/sync-wave: "0"
