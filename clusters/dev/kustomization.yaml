@@ -3,4 +3,3 @@ kind: Kustomization
 resources:
   - tomato-platform-project.yaml
   - aws-load-balancer-controller.yaml
-  - gateway-api.yaml
