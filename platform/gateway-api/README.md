@@ -1,0 +1,32 @@
+# AWS Gateway API foundation
+
+## Purpose
+
+Install the standard Kubernetes Gateway API CRDs and the AWS Load Balancer Controller (LBC) Gateway API extension CRDs, then register the ALB GatewayClass used by the Tomato platform and application gateways.
+
+## Pinned compatibility
+
+- EKS Kubernetes: 1.36
+- AWS Load Balancer Controller Helm chart/controller: 3.6.3 (existing Argo CD pin)
+- Kubernetes Gateway API CRDs: 1.6.0
+- AWS LBC extension CRDs: v3.6.3
+
+The LBC v3.6.3 Gateway API guide documents Gateway API v1.6.0 and enables Gateway reconciliation when the required Gateway API and AWS extension CRDs are present.
+
+## Ownership
+
+- Argo CD owns these CRDs and the GatewayClass.
+- AWS Load Balancer Controller owns reconciliation of Gateway resources into AWS load balancers.
+- Terraform remains responsible for AWS foundation resources and IAM prerequisites; it must not manage these Kubernetes CRDs or Gateway resources.
+
+## Deliberate rollout boundary
+
+This application does not create either public ALB yet. The architecture places CloudFront/WAF in front of the separate application and platform ALB gateways. Before creating internet-facing Gateways, complete the origin-access security design so direct ALB access cannot bypass the intended CloudFront/WAF edge. Also confirm the CloudFront hostname-to-origin routing design.
+
+After that review, add the two Gateway resources and service-specific HTTPRoutes in a separate reviewed change. Do not publish Route 53 service aliases until the CloudFront origins and security controls are operational.
+
+## Validation
+
+- Argo CD Application is Synced and Healthy.
+- Gateway API standard CRDs and AWS extension CRDs are Established.
+- `GatewayClass/aws-alb` reports Accepted=True and is programmed by `gateway.k8s.aws/alb`.
