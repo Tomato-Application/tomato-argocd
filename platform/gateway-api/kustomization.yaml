@@ -10,6 +10,3 @@ resources:
   # AWS Load Balancer Controller Gateway API extension CRDs, pinned to the installed controller version.
   - https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/config/crd/gateway/gateway-crds.yaml
   - gatewayclass.yaml
-patchesStrategicMerge:
-  - patches/crd-sync-wave.yaml
-  - patches/gatewayclass-sync-wave.yaml
