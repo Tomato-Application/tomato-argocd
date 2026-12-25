@@ -21,6 +21,9 @@ spec:
     - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
       targetRevision: main
       ref: values
+    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+      targetRevision: main
+      path: platform/gateway-api
   syncPolicy:
     automated:
       prune: false
