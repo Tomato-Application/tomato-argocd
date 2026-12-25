@@ -16,14 +16,11 @@ spec:
       targetRevision: 3.6.3
       helm:
         releaseName: aws-load-balancer-controller
-        values: |
-          clusterName: tomato-dev
-          region: us-east-1
-          vpcId: vpc-062effac1d7f5e73c
-          replicaCount: 2
-          serviceAccount:
-            create: true
-            name: aws-load-balancer-controller
+        valueFiles:
+          - $values/platform/aws-load-balancer-controller/values-dev.yaml
+    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+      targetRevision: main
+      ref: values
   syncPolicy:
     automated:
       prune: false
