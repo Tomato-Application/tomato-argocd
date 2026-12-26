@@ -1,29 +1,11 @@
 # Observability
 
-## Purpose
-Own installation and configuration of metrics, dashboards, alerting and logging components through Argo CD.
+Dev observability is split into metrics/alerting and logs, both installed by Argo CD.
 
-The infrastructure repository explicitly assigns observability to `tomato-argocd`; it does not prescribe a specific monitoring vendor or chart. Select the stack only after reviewing operational requirements and cost.
+- Metrics, dashboards and alerting: kube-prometheus-stack.
+- Log collection: Grafana Alloy DaemonSet.
+- Log storage/query API: Loki in monolithic mode with a persistent EBS volume.
 
-## Design decisions required
-- Metrics collection and storage (for example, Prometheus-compatible stack).
-- Kubernetes and node metrics, alert rules and Alertmanager routing.
-- Dashboard provisioning and access control.
-- Log collection, backend, retention and search access.
-- Persistent storage, storage class, capacity, retention and backup.
-- Ingress/private access, authentication and TLS.
-- Resource sizing and alert ownership/on-call routing.
+The dev values intentionally use single-replica components and modest PVCs. This is a development baseline, not a production HA design. Grafana expects a Kubernetes Secret named `grafana-admin` with keys `admin-user` and `admin-password`; provision it through ESO from AWS Secrets Manager before relying on the Grafana UI. No credentials belong in Git.
 
-## Setup
-Create a separate README for each selected component. Pin chart and application versions. Keep dev and production values separate. Do not commit credentials or secret values.
-
-## Validate
-Confirm targets are scraped, dashboards load, a test alert reaches the intended receiver, logs are searchable, retention works and persistent data survives a controlled pod restart.
-
-## Suggested component folders
-- `metrics/` — Prometheus-compatible metrics stack and exporters.
-- `dashboards/` — Grafana or selected dashboard service.
-- `logging/` — log agents and backend.
-- `alerting/` — alert rules and routing.
-
-These are placeholders, not a decision to install a particular product.
+Loki uses filesystem storage on a 20Gi PVC and 7-day retention. This is not a durable cross-AZ logging architecture. Before production, decide object storage, retention, replication, resource sizing, authentication, ingress and alert routing. Jaeger/tracing and Kibana are not included; they require an explicit tracing/search backend decision.

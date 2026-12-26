@@ -9,3 +9,8 @@ resources:
   - external-dns.yaml
   - arc-controller.yaml
   - arc-runner-set.yaml
+  - external-secrets.yaml
+  - kube-prometheus-stack.yaml
+  - loki.yaml
+  - alloy.yaml
+  - velero.yaml

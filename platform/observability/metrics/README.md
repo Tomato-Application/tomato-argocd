@@ -1,3 +1,3 @@
 # Metrics
 
-Select the metrics collector and storage architecture before adding manifests. Record exact chart/app versions, scrape configuration, retention, persistent storage, resource requests, alert rules and upgrade/rollback steps. Confirm compatibility with EKS Kubernetes 1.36. Do not assume kube-prometheus-stack until the stack is approved.
+Dev metrics, dashboards and alerting are deployed with kube-prometheus-stack. Prometheus retains 7 days with a 20Gi PVC, Grafana uses a 5Gi PVC and an ESO-managed admin Secret, and Alertmanager uses a 2Gi PVC. The stack is single-replica for dev. Validate Prometheus targets, Kubernetes/node metrics, Grafana access and an Alertmanager test route before production use.

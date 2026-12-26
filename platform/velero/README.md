@@ -1,20 +1,7 @@
 # Velero
 
-## Purpose
-Back up and restore Kubernetes resources and supported persistent-volume data.
+Velero is configured for dev with the AWS plugin, EKS Pod Identity and a dedicated private S3 bucket provisioned by the infrastructure repository. The Argo CD Application is intentionally manual-sync only: do not sync it until the Terraform backup bucket and Pod Identity association have been applied.
 
-## Prerequisites
-- Define RPO/RTO, namespace/resource scope, exclusions and retention.
-- Confirm snapshot/file-system backup strategy and EBS CSI integration.
-- Create a dedicated least-privilege AWS identity and encrypted object-storage location through `tomato-infrastructure`.
-- Review cross-region requirements, KMS permissions, network access and backup immutability.
-- Check chart/plugin compatibility with EKS Kubernetes 1.36.
+The initial configuration enables the node agent for filesystem backups. Volume snapshot integration is not enabled in this first pass; validate EBS CSI snapshot permissions and restore behavior before adding a VolumeSnapshotLocation. The sample daily schedule is disabled until namespace scope, RPO/RTO and restore testing are approved.
 
-## Setup
-Pin chart and plugin versions. Keep schedules and backup locations environment-specific. Do not place AWS credentials in Helm values or Git.
-
-## Validate
-Perform a backup and a restore into an isolated test namespace/cluster. A successful backup job alone is not proof of recoverability.
-
-## Operations
-Document restore drills, retention cleanup, monitoring, upgrade and disaster-recovery procedures before production enablement.
+Before production, define backup scope, exclusions, retention, cross-region copies, immutability, KMS policy, restore targets and recovery drills. A successful backup job is not proof of recoverability.
