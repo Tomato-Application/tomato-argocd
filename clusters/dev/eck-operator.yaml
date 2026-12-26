@@ -9,21 +9,18 @@ metadata:
     argocd.argoproj.io/sync-wave: "0"
 spec:
   project: tomato-platform
+  source:
+    repoURL: https://helm.elastic.co
+    chart: eck-operator
+    targetRevision: 3.5.0
+    helm:
+      releaseName: eck-operator
+      values: |
+        installCRDs: true
+        replicaCount: 1
   destination:
     server: https://kubernetes.default.svc
     namespace: elastic-system
-  sources:
-    - repoURL: https://helm.elastic.co
-      chart: eck-operator
-      targetRevision: 3.5.0
-      helm:
-        releaseName: eck-operator
-        values: |
-          installCRDs: true
-          replicaCount: 1
-    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
-      targetRevision: main
-      ref: values
   syncPolicy:
     automated:
       prune: false

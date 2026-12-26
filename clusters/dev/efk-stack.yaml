@@ -16,10 +16,8 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: logging
+  # Deliberately manual: sync only after ECK is Healthy and its CRDs are Established.
   syncPolicy:
-    automated:
-      prune: false
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
