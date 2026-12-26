@@ -1,0 +1,15 @@
+provider:
+  name: aws
+  aws:
+    region: us-east-1
+domainFilters:
+  - yuvaraj.lol
+sources:
+  - service
+  - ingress
+policy: upsert-only
+registry: txt
+txtOwnerId: tomato-dev
+serviceAccount:
+  create: true
+  name: external-dns
