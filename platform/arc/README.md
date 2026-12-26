@@ -14,14 +14,14 @@ Runs ephemeral GitHub Actions self-hosted runners inside the VPC. Terraform plan
 
 ## Versions and compatibility
 
-Both official GitHub OCI Helm charts are pinned to `0.14.2`:
+Both official GitHub OCI Helm charts are pinned to `0.15.0`:
 
 - `gha-runner-scale-set-controller`
 - `gha-runner-scale-set`
 
-This is the immediately preceding stable release to 0.15.1 at the time this change was prepared. GitHub's ARC documentation does not publish an explicit Kubernetes 1.36 compatibility matrix for these charts. Therefore, the pin is a controlled dev rollout candidate, not a claim of upstream-certified EKS 1.36 support. Validate rendered manifests and the controller/runner behavior on the dev cluster before production adoption.
+This is the immediately preceding stable release to 0.15.1. The 0.15.0 release includes a fix to upgrade resources in place, preserving the one-to-one mapping between AutoscalingRunnerSets and EphemeralRunnerSets. GitHub's ARC documentation does not publish an explicit Kubernetes 1.36 compatibility matrix for these charts. Therefore, this remains a controlled dev rollout candidate, not a claim of upstream-certified EKS 1.36 support. Validate rendered manifests and controller/runner behavior on the dev cluster before production adoption.
 
-The runner image is pinned to `ghcr.io/actions/actions-runner:2.334.0`, matching the runner version recorded in the 0.14.2 release.
+The runner image is pinned to `ghcr.io/actions/actions-runner:2.339.0`, pinned to the immediately preceding stable runner release (2.339.0) rather than relying on the chart's bundled runner default.
 
 ## Authentication and secrets
 
