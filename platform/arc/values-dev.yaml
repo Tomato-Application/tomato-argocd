@@ -1,5 +1,6 @@
 githubConfigUrl: https://github.com/Tomato-Application
 githubConfigSecret: tomato-arc-github-app
+runnerGroup: tomato-dev-runners
 
 runnerScaleSetName: tomato-dev-terraform
 scaleSetLabels:
