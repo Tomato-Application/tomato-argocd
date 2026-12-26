@@ -5,11 +5,6 @@ configuration:
       bucket: tomato-dev-velero-backups-864780126718-us-east-1
       config:
         region: us-east-1
-  volumeSnapshotLocation:
-    - name: default
-      provider: aws
-      config:
-        region: us-east-1
 credentials:
   useSecret: false
 serviceAccount:
@@ -24,11 +19,4 @@ initContainers:
       - mountPath: /target
         name: plugins
 deployNodeAgent: true
-schedules:
-  daily:
-    disabled: true
-    schedule: "0 3 * * *"
-    template:
-      ttl: 720h
-      includedNamespaces:
-        - default
+schedules: {}
