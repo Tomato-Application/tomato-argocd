@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-efk-stack
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: tomato-platform
+  source:
+    repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+    targetRevision: main
+    path: platform/observability/logging/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: logging
+  # Deliberately manual: sync only after ECK is Healthy and its CRDs are Established.
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
