@@ -6,3 +6,5 @@ resources:
   - platform-gateway.yaml
   - karpenter.yaml
   - external-dns.yaml
+  - arc-controller.yaml
+  - arc-runner-set.yaml
