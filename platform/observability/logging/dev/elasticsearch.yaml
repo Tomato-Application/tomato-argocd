@@ -1,0 +1,61 @@
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: tomato
+  namespace: logging
+  labels:
+    app.kubernetes.io/part-of: tomato-observability
+spec:
+  version: 9.5.9
+  nodeSets:
+    - name: default
+      count: 1
+      config:
+        node.roles: ["master", "data", "ingest", "remote_cluster_client"]
+        node.store.allow_mmap: false
+      podTemplate:
+        spec:
+          containers:
+            - name: elasticsearch
+              resources:
+                requests:
+                  cpu: "1000m"
+                  memory: 2Gi
+                limits:
+                  cpu: "2000m"
+                  memory: 3Gi
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1g -Xmx1g"
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 30Gi
+---
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: tomato
+  namespace: logging
+  labels:
+    app.kubernetes.io/part-of: tomato-observability
+spec:
+  version: 9.5.9
+  count: 1
+  elasticsearchRef:
+    name: tomato
+  podTemplate:
+    spec:
+      containers:
+        - name: kibana
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1000m"
+              memory: 1Gi

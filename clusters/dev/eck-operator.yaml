@@ -1,25 +1,26 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: tomato-dev-loki
+  name: tomato-dev-eck-operator
   namespace: argocd
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
   labels:
     app.kubernetes.io/part-of: tomato-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
 spec:
   project: tomato-platform
   destination:
     server: https://kubernetes.default.svc
-    namespace: logging
+    namespace: elastic-system
   sources:
-    - repoURL: ghcr.io/grafana-community/helm-charts
-      chart: loki
-      targetRevision: 22.6.2
+    - repoURL: https://helm.elastic.co
+      chart: eck-operator
+      targetRevision: 3.5.0
       helm:
-        releaseName: loki
-        valueFiles:
-          - $values/platform/observability/logging/loki-values-dev.yaml
+        releaseName: eck-operator
+        values: |
+          installCRDs: true
+          replicaCount: 1
     - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
       targetRevision: main
       ref: values

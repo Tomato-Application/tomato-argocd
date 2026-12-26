@@ -5,3 +5,5 @@ resources:
   - gateway.yaml
   - argocd-target-group-configuration.yaml
   - argocd-route.yaml
+  - observability-routes.yaml
+  - observability-target-groups.yaml

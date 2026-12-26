@@ -1,0 +1,39 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: kube-prometheus-stack-prometheus
+  namespace: monitoring
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: kube-prometheus-stack-prometheus
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTP
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /-/healthy
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200"
+---
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: kube-prometheus-stack-grafana
+  namespace: monitoring
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: kube-prometheus-stack-grafana
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTP
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /api/health
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200"

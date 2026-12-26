@@ -1,0 +1,39 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: tomato-es-http
+  namespace: logging
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: tomato-es-http
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTPS
+    healthCheckConfig:
+      healthCheckProtocol: HTTPS
+      healthCheckPath: /
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200-499"
+---
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: tomato-kb-http
+  namespace: logging
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: tomato-kb-http
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTPS
+    healthCheckConfig:
+      healthCheckProtocol: HTTPS
+      healthCheckPath: /login
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200-399"
