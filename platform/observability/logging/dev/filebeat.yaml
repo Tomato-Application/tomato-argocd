@@ -97,10 +97,6 @@ spec:
                 cpu: 500m
                 memory: 500Mi
         volumes:
-          - name: beat-data
-            hostPath:
-              path: /var/lib/logging/tomato-filebeat/filebeat-data
-              type: DirectoryOrCreate
           - name: varlogcontainers
             hostPath:
               path: /var/log/containers
