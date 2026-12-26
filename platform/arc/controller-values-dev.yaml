@@ -1,0 +1,18 @@
+replicaCount: 1
+
+serviceAccount:
+  create: true
+  name: gha-rs-controller
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+flags:
+  logLevel: info
+  logFormat: json
+  runnerMaxConcurrentReconciles: 2

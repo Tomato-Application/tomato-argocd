@@ -1,0 +1,30 @@
+githubConfigUrl: https://github.com/Tomato-Application
+githubConfigSecret: tomato-arc-github-app
+runnerGroup: tomato-dev-runners
+
+runnerScaleSetName: tomato-dev-terraform
+scaleSetLabels:
+  - tomato-dev
+  - terraform
+
+minRunners: 0
+maxRunners: 3
+
+controllerServiceAccount:
+  namespace: arc-system
+  name: gha-rs-controller
+
+template:
+  spec:
+    containers:
+      - name: runner
+        image: ghcr.io/actions/actions-runner:2.334.0
+        command:
+          - /home/runner/run.sh
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: "2"
+            memory: 4Gi
