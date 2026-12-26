@@ -1,3 +1,3 @@
 # Logging
 
-Select log agents and backend, including namespace/node coverage, multiline parsing, retention, storage, encryption, access controls and cost limits. Document how logs are queried and how the logging pipeline is validated. Pin all chart and image versions.
+Dev logs are collected by Grafana Alloy as a DaemonSet and sent to Loki. Loki runs monolithically with filesystem storage on a 20Gi PVC and 7-day retention. This provides a simple dev pipeline only; it is not an HA or disaster-recovery design. Validate namespace/pod labels, ingestion, queries, retention and PVC recovery. Production must select object storage, replication, access control and backup before enablement.
