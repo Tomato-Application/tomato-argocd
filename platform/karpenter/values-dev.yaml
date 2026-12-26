@@ -1,6 +1,5 @@
 settings:
   clusterName: tomato-dev
-  interruptionQueue: ""
 replicas: 1
 serviceAccount:
   create: true
