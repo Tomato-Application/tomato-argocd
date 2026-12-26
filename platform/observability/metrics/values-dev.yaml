@@ -2,6 +2,7 @@ grafana:
   enabled: true
   persistence:
     enabled: true
+    storageClassName: gp3
     size: 5Gi
   admin:
     existingSecret: grafana-admin
@@ -25,6 +26,7 @@ prometheus:
     storageSpec:
       volumeClaimTemplate:
         spec:
+          storageClassName: gp3
           accessModes: ["ReadWriteOnce"]
           resources:
             requests:
@@ -38,6 +40,7 @@ alertmanager:
     storage:
       volumeClaimTemplate:
         spec:
+          storageClassName: gp3
           accessModes: ["ReadWriteOnce"]
           resources:
             requests:
