@@ -1,0 +1,19 @@
+provider:
+  name: aws
+env:
+  - name: AWS_DEFAULT_REGION
+    value: us-east-1
+domainFilters:
+  - yuvaraj.lol
+sources:
+  - service
+  - ingress
+policy: upsert-only
+registry: txt
+txtOwnerId: tomato-dev
+extraArgs:
+  - --aws-zone-type=public
+  - --zone-id-filter=Z0696289S2XZEAM4U9D3
+serviceAccount:
+  create: true
+  name: external-dns

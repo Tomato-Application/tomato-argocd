@@ -1,0 +1,13 @@
+settings:
+  clusterName: tomato-dev
+replicas: 1
+serviceAccount:
+  create: true
+  name: karpenter
+controller:
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      memory: 1Gi

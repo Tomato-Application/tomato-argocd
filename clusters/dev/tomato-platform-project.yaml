@@ -9,12 +9,18 @@ spec:
   description: Tomato dev platform controllers
   sourceRepos:
     - https://aws.github.io/eks-charts
+    - https://kubernetes-sigs.github.io/external-dns/
+    - public.ecr.aws/karpenter
     - https://github.com/Tomato-Application/tomato-argocd.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: kube-system
     - server: https://kubernetes.default.svc
       namespace: argocd
+    - server: https://kubernetes.default.svc
+      namespace: karpenter
+    - server: https://kubernetes.default.svc
+      namespace: external-dns
   clusterResourceWhitelist:
     - group: apiextensions.k8s.io
       kind: CustomResourceDefinition
@@ -32,6 +38,10 @@ spec:
       kind: IngressClassParams
     - group: gateway.networking.k8s.io
       kind: GatewayClass
+    - group: karpenter.sh
+      kind: NodePool
+    - group: karpenter.k8s.aws
+      kind: EC2NodeClass
   namespaceResourceWhitelist:
     - group: "*"
       kind: "*"
