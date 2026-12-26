@@ -11,6 +11,7 @@ spec:
     - https://aws.github.io/eks-charts
     - https://kubernetes-sigs.github.io/external-dns/
     - public.ecr.aws/karpenter
+    - ghcr.io/actions/actions-runner-controller-charts
     - https://github.com/Tomato-Application/tomato-argocd.git
   destinations:
     - server: https://kubernetes.default.svc
@@ -21,6 +22,10 @@ spec:
       namespace: karpenter
     - server: https://kubernetes.default.svc
       namespace: external-dns
+    - server: https://kubernetes.default.svc
+      namespace: arc-system
+    - server: https://kubernetes.default.svc
+      namespace: arc-runners
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
