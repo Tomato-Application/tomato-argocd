@@ -41,6 +41,7 @@ The GitHub App requires organization self-hosted runner read/write permission an
 
 - GitHub organization: `https://github.com/Tomato-Application`
 - Scale-set name: `tomato-dev-terraform`
+- GitHub runner group: `tomato-dev-runners` (must be created and restricted to the `tomato-infrastructure` repository before the scale set is enabled)
 - Additional labels: `tomato-dev`, `terraform`
 - Minimum idle runners: `0`
 - Maximum concurrent runners: `3`
