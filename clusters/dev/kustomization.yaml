@@ -4,3 +4,5 @@ resources:
   - tomato-platform-project.yaml
   - aws-load-balancer-controller.yaml
   - platform-gateway.yaml
+  - karpenter.yaml
+  - external-dns.yaml
