@@ -48,6 +48,8 @@ spec:
   count: 1
   elasticsearchRef:
     name: tomato
+  config:
+    server.publicBaseUrl: https://kibana.yuvaraj.lol
   podTemplate:
     spec:
       containers:

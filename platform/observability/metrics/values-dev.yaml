@@ -7,8 +7,13 @@ grafana:
     existingSecret: grafana-admin
     userKey: admin-user
     passwordKey: admin-password
+  grafana.ini:
+    server:
+      domain: grafana.yuvaraj.lol
+      root_url: https://grafana.yuvaraj.lol/
 prometheus:
   prometheusSpec:
+    externalUrl: https://prometheus.yuvaraj.lol/
     retention: 7d
     retentionSize: 15GB
     resources:
