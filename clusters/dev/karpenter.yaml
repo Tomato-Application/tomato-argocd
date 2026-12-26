@@ -10,14 +10,6 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: karpenter
-  source:
-    repoURL: public.ecr.aws/karpenter
-    chart: karpenter
-    targetRevision: 1.15.5
-    helm:
-      releaseName: karpenter
-      valueFiles:
-        - $values/platform/karpenter/values-dev.yaml
   sources:
     - repoURL: public.ecr.aws/karpenter
       chart: karpenter
