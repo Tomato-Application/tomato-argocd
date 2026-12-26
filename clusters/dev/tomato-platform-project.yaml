@@ -65,6 +65,8 @@ spec:
       kind: NodePool
     - group: karpenter.k8s.aws
       kind: EC2NodeClass
+    - group: external-secrets.io
+      kind: ClusterSecretStore
   namespaceResourceWhitelist:
     - group: "*"
       kind: "*"
