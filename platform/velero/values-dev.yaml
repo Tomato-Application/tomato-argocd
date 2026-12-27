@@ -19,4 +19,5 @@ initContainers:
       - mountPath: /target
         name: plugins
 deployNodeAgent: true
+snapshotsEnabled: false
 schedules: {}
