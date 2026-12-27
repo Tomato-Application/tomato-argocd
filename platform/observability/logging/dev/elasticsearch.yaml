@@ -8,7 +8,7 @@ metadata:
 spec:
   version: 9.5.9
   nodeSets:
-    - name: default-gp3
+    - name: default
       count: 1
       config:
         node.roles: ["master", "data", "ingest", "remote_cluster_client"]
