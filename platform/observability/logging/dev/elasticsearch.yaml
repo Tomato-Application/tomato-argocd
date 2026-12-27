@@ -20,7 +20,7 @@ spec:
               resources:
                 requests:
                   cpu: "1000m"
-                  memory: 2Gi
+                  memory: 3Gi
                 limits:
                   cpu: "2000m"
                   memory: 3Gi
@@ -31,6 +31,7 @@ spec:
         - metadata:
             name: elasticsearch-data
           spec:
+            storageClassName: gp3
             accessModes: ["ReadWriteOnce"]
             resources:
               requests:
