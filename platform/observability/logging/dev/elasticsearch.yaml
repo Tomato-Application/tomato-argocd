@@ -6,7 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tomato-observability
 spec:
-  version: 9.5.9
+  version: 9.4.10
   nodeSets:
     - name: default
       count: 1
@@ -45,7 +45,7 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tomato-observability
 spec:
-  version: 9.5.9
+  version: 9.4.10
   count: 1
   elasticsearchRef:
     name: tomato
@@ -58,7 +58,7 @@ spec:
           resources:
             requests:
               cpu: 250m
-              memory: 512Mi
+              memory: 2Gi
             limits:
               cpu: "1000m"
-              memory: 1Gi
+              memory: 2Gi
