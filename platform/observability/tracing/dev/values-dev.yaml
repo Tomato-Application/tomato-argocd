@@ -1,0 +1,20 @@
+# Dev-only Jaeger baseline.
+# The chart's default in-memory storage is intentionally used for initial
+# pipeline validation; traces are lost when the Jaeger pod is restarted.
+# Configure durable Elasticsearch storage and a dedicated least-privilege
+# Elasticsearch user before relying on trace retention.
+jaeger:
+  enabled: true
+  replicas: 1
+  service:
+    type: ClusterIP
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  podAnnotations:
+    prometheus.io/port: "8888"
+    prometheus.io/scrape: "true"
