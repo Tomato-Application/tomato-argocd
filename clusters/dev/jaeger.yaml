@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-jaeger
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+spec:
+  project: tomato-platform
+  sources:
+    - repoURL: https://jaegertracing.github.io/helm-charts
+      chart: jaeger
+      # Pin one stable chart release behind the latest available release.
+      targetRevision: 4.20.1
+      helm:
+        releaseName: jaeger
+        valueFiles:
+          - $values/platform/observability/tracing/dev/values-dev.yaml
+    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+      targetRevision: main
+      ref: values
+      path: platform/observability/tracing/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tracing
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

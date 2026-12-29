@@ -7,3 +7,4 @@ resources:
   - argocd-route.yaml
   - observability-routes.yaml
   - observability-target-groups.yaml
+  - tracing-routes.yaml

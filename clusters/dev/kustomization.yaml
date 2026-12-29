@@ -14,5 +14,6 @@ resources:
   - eck-operator.yaml
   - efk-stack.yaml
   - kube-prometheus-stack.yaml
+  - jaeger.yaml
   - velero.yaml
   - gp3-storage-class.yaml

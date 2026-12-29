@@ -1,0 +1,34 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: jaeger-query
+  namespace: tracing
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: jaeger
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTP
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200-399"
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-jaeger-query-route
+  namespace: tracing
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: argocd
+  to:
+    - group: ""
+      kind: Service
+      name: jaeger
