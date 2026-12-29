@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-agent-platform
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  project: tomato-platform
+  source:
+    repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+    targetRevision: main
+    path: platform/agent/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: agent
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
