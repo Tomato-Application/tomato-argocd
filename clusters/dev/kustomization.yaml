@@ -15,6 +15,9 @@ resources:
   - efk-stack.yaml
   - kube-prometheus-stack.yaml
   - jaeger.yaml
+  - cert-manager.yaml
+  - clickhouse-operator.yaml
+  - langfuse.yaml
   - velero.yaml
   - gp3-storage-class.yaml
   - agent-platform.yaml
