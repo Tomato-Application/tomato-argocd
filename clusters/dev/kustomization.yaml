@@ -17,3 +17,4 @@ resources:
   - jaeger.yaml
   - velero.yaml
   - gp3-storage-class.yaml
+  - agent-platform.yaml
