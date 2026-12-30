@@ -1,0 +1,34 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-langfuse-web-route
+  namespace: langfuse
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: argocd
+  to:
+    - group: ""
+      kind: Service
+      name: langfuse-web
+---
+apiVersion: gateway.networking.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: langfuse-web
+  namespace: langfuse
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: langfuse-web
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTP
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /api/public/health
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200-399"
