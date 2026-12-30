@@ -8,3 +8,4 @@ resources:
   - observability-routes.yaml
   - observability-target-groups.yaml
   - tracing-routes.yaml
+  - langfuse-route.yaml

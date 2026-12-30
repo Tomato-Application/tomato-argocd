@@ -6,6 +6,8 @@ Dev observability is deployed and reconciled by Argo CD.
 - Log collection: Filebeat DaemonSet managed by ECK.
 - Log indexing and search: single-node Elasticsearch managed by ECK.
 - Log exploration: Kibana managed by ECK.
+- Distributed tracing: Jaeger.
+- LLM/agent tracing and evaluation: Langfuse.
 
 ## Access paths
 
@@ -15,9 +17,10 @@ All browser/API access follows the existing edge path: Route 53 -> CloudFront ->
 - Grafana: https://grafana.yuvaraj.lol
 - Elasticsearch API: https://elastic.yuvaraj.lol
 - Kibana: https://kibana.yuvaraj.lol
-- Langfuse (agent observability UI): https://langfuse.yuvaraj.lol
+- Jaeger: https://jaeger.yuvaraj.lol
+- Langfuse: https://langfuse.yuvaraj.lol
 
-Langfuse is the designated agent trace/evaluation UI hostname. The hostname is recorded as the target endpoint; its HTTPRoute must be added only when the Langfuse backend Service, namespace and port are confirmed in the deployed manifests. Do not create a placeholder route or imply that Langfuse is already deployed.
+Langfuse is deployed separately from Jaeger. Jaeger remains the general distributed-tracing backend; Langfuse is used for LLM traces, agent/tool spans, evaluations and prompt management. The Langfuse dev deployment and its private Gateway route are defined under `platform/observability/langfuse/dev`.
 
 Elasticsearch security and HTTP TLS remain enabled using ECK-managed certificates and credentials. The Elasticsearch API requires authentication; do not disable security or expose the internal ALB directly. Grafana admin credentials are synchronized by ESO from AWS Secrets Manager; no credentials belong in Git.
 
