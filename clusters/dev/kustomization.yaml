@@ -9,6 +9,7 @@ resources:
   - external-dns.yaml
   - arc-controller.yaml
   - arc-runner-set.yaml
+  - arc-app-build-runner-set.yaml
   - external-secrets.yaml
   - external-secrets-config.yaml
   - eck-operator.yaml

@@ -9,8 +9,8 @@ Runs ephemeral GitHub Actions self-hosted runners inside the VPC. Terraform plan
 - Terraform owns AWS foundations and IAM prerequisites.
 - Argo CD owns the ARC controller and runner scale sets.
 - Install Argo CD first through the approved private administrative path.
-- The controller is deployed in `arc-system`; the dev runner scale set is deployed in `arc-runners`.
-- The dev scale set is named `tomato-dev-terraform`.
+- The controller is deployed in `arc-system`; dev runner scale sets are deployed in `arc-runners`.
+- The dev scale sets are `tomato-dev-terraform` and `tomato-dev-app-build`.
 
 ## Versions and compatibility
 
@@ -25,7 +25,7 @@ The runner image is pinned to `ghcr.io/actions/actions-runner:2.339.0`, pinned t
 
 ## Authentication and secrets
 
-The scale-set chart references the pre-created Kubernetes Secret `tomato-arc-github-app` in the same `arc-runners` namespace. It must contain these keys:
+Both scale-set releases reference the pre-created Kubernetes Secret `tomato-arc-github-app` in the `arc-runners` namespace. It must contain these keys:
 
 - `github_app_id`
 - `github_app_installation_id`
@@ -39,23 +39,26 @@ The GitHub App requires organization self-hosted runner read/write permission an
 
 ## Dev runner configuration
 
-- GitHub organization: `https://github.com/Tomato-Application`
-- Scale-set name: `tomato-dev-terraform`
-- GitHub runner group: `tomato-dev-runners` (must be created and restricted to the `tomato-infrastructure` repository before the scale set is enabled)
-- Additional labels: `tomato-dev`, `terraform`
-- Minimum idle runners: `0`
-- Maximum concurrent runners: `3`
-- Runner pods are ephemeral.
-- No privileged Docker-in-Docker mode is enabled in this initial deployment.
-- Runner image and chart versions are pinned.
+| Purpose | Scale-set name | GitHub runner group | Allowed repository | Workflow target | Max runners |
+|---|---|---|---|---|---:|
+| Terraform | `tomato-dev-terraform` | `tomato-dev-runners` | `tomato-infrastructure` only | `tomato-dev-terraform` | 3 |
+| Application builds | `tomato-dev-app-build` | `tomato-dev-app-build-runners` | `tomato-app` only | `tomato-dev-app-build` | 2 |
 
-Use the scale-set name as the workflow target:
+Both scale sets use `minRunners: 0`. Configure each GitHub runner group with selected-repository access exactly as shown above. Do not grant either group organization-wide repository access.
+
+Use the scale-set name as the workflow target, not the legacy label array:
+
+```yaml
+runs-on: tomato-dev-app-build
+```
+
+For Terraform workflows, continue to use:
 
 ```yaml
 runs-on: tomato-dev-terraform
 ```
 
-Do not target the legacy label array for this ARC scale set. Keep dev and production scale sets and GitHub runner groups separate.
+Runner pods are ephemeral. The initial runner template does not enable privileged Docker-in-Docker. The app-build scale set establishes a separate runner scheduling and repository-access boundary; it does not by itself provide a container image builder or AWS/ECR permissions. Those must be added separately with a reviewed, least-privilege design before building or publishing images.
 
 ## Network and IAM prerequisites
 
@@ -63,25 +66,25 @@ Do not target the legacy label array for this ARC scale set. Keep dev and produc
 - Runner and controller pods need outbound connectivity to GitHub Actions and GHCR endpoints required to pull images and execute jobs.
 - Runner workloads must use short-lived AWS credentials through the approved OIDC/Pod Identity design; do not bake AWS keys into runner images or Kubernetes Secrets.
 - Keep AWS permissions scoped to the workflow purpose.
-- Review private subnet routing, DNS, NAT/egress controls and required AWS endpoints before enabling real Terraform jobs.
+- Review private subnet routing, DNS, NAT/egress controls and required AWS endpoints before enabling real jobs.
 
 ## Validation
 
 After the PR is merged and Argo CD reconciles the Applications:
 
 1. Confirm the controller Deployment is available in `arc-system`.
-2. Confirm the runner scale-set listener is healthy in `arc-runners`.
-3. Confirm `tomato-dev-terraform` appears in the Tomato-Application organization runner settings.
-4. Run a harmless workflow using `runs-on: tomato-dev-terraform`.
-5. Confirm runner pods are created for the job and removed after completion.
-6. Verify the job runs inside the VPC and receives only short-lived AWS credentials.
-7. Confirm a dev workflow cannot select production runners.
+2. Confirm both scale-set listeners are healthy in `arc-runners`.
+3. Confirm each scale set appears in the Tomato-Application organization runner settings.
+4. Run harmless workflows targeting each scale-set name.
+5. Confirm runner pods are created for jobs and removed after completion.
+6. Verify jobs run inside the VPC and receive only the credentials intended for their purpose.
+7. Confirm each repository can use only its assigned runner group and that dev workflows cannot select production runners.
 
 ## Operations, upgrade and rollback
 
 - Upgrade the controller and scale-set charts together, using the same pinned release.
 - Review upstream release notes and chart values before changing either version.
-- Drain/disable the scale set before disruptive upgrades when jobs are active.
+- Drain/disable a scale set before disruptive upgrades when jobs are active.
 - Keep `minRunners: 0` unless an explicit latency requirement justifies idle capacity.
-- For emergency disablement, set the scale-set Application's automated sync off or remove the scale-set Application from the dev cluster Kustomization through a reviewed PR.
+- For emergency disablement, set the relevant scale-set Application's automated sync off or remove that Application from the dev cluster Kustomization through a reviewed PR.
 - Do not delete the GitHub App Secret as part of ordinary runner scale-set rollback; it is a separately managed bootstrap credential.
