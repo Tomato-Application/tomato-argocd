@@ -16,7 +16,7 @@ spec:
     - https://helm.elastic.co
     - https://jaegertracing.github.io/helm-charts
     - https://langfuse.github.io/langfuse-k8s
-    - ghcr.io/clickhouse/clickhouse-operator-helm
+    - ghcr.io/clickhouse
     - ghcr.io/grafana-community/helm-charts
     - ghcr.io/grafana/helm-charts
     - https://vmware-tanzu.github.io/helm-charts
