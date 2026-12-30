@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-arc-app-build-runner-set
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: tomato-platform
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: arc-runners
+  sources:
+    - repoURL: ghcr.io/actions/actions-runner-controller-charts
+      chart: gha-runner-scale-set
+      targetRevision: 0.15.0
+      helm:
+        releaseName: tomato-dev-app-build
+        valueFiles:
+          - $values/platform/arc/values-dev-app-build.yaml
+    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+      targetRevision: main
+      ref: values
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
