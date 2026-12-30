@@ -17,7 +17,7 @@ function New-RandomHex([int]$ByteCount) {
     $bytes = [byte[]]::new($ByteCount)
     $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
-    return [Convert]::ToHexString($bytes).ToLowerInvariant()
+    return [BitConverter]::ToString($bytes).Replace("-", "").ToLowerInvariant()
 }
 
 function New-RandomBase64Url([int]$ByteCount) {
@@ -107,6 +107,7 @@ try {
 }
 finally {
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+    $adminPasswordSecure.Dispose()
     $adminPassword = $null
     $secretJson = $null
     $secret = $null
