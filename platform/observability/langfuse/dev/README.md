@@ -12,13 +12,23 @@ Langfuse is the agent tracing, evaluation and prompt-management UI at https://la
 - Bundled dev data stores: PostgreSQL, ClickHouse + Keeper, Valkey, and SeaweedFS S3-compatible object storage.
 - Storage class: encrypted EBS `gp3`.
 
-The chart is pinned to the immediately preceding stable chart release. The ClickHouse Operator version follows the chart's documented compatibility prerequisite. Review upstream release notes and validate backups before upgrades.
+The chart is pinned to the immediately preceding stable chart release. The ClickHouse Operator version follows the chart's documented compatibility prerequisite. The operator requires cert-manager for its webhook certificates. Review upstream release notes and validate rendered manifests before syncing.
 
 This is a development baseline, not an HA or production sizing profile. It uses single replicas and in-cluster stateful stores. Langfuse's published minimum sizing is higher than the resource requests used here; increase capacity before production. The ClickHouse data PVC is 20Gi, Keeper 5Gi, PostgreSQL 8Gi, Valkey 4Gi and SeaweedFS 10Gi. Monitor growth and set retention/backup policies before relying on trace history.
 
 ## Secrets prerequisite
 
-External Secrets Operator reads the AWS Secrets Manager secret `tomato/dev/langfuse` through the existing `tomato-dev-aws-secrets-manager` ClusterSecretStore. Create that secret before syncing the Langfuse Application. It must contain these JSON properties:
+External Secrets Operator reads the AWS Secrets Manager secret `tomato/dev/langfuse` through the existing `tomato-dev-aws-secrets-manager` ClusterSecretStore. Create that secret before syncing the Langfuse Application.
+
+From PowerShell, run the repository bootstrap script and provide the intended administrator email. It prompts securely for the initial owner password, generates the remaining credentials, and writes the JSON secret using the existing dev KMS key:
+
+```powershell
+.\scripts\bootstrap-langfuse-secret.ps1 -AdminEmail "admin@example.com"
+```
+
+The script refuses to overwrite an existing secret unless `-Overwrite` is explicitly supplied. Do not use `-Overwrite` after Langfuse has initialized unless you are performing a coordinated credential rotation. The script does not print generated passwords or API keys.
+
+The secret contains:
 
 - `salt`, `encryption-key`, `nextauth-secret`
 - `postgresql-password`, `postgres-superuser`, `postgres-database`, `postgres-username`
@@ -28,7 +38,7 @@ External Secrets Operator reads the AWS Secrets Manager secret `tomato/dev/langf
 - `init-org-id`, `init-project-id`, `init-project-name`
 - `init-project-public-key`, `init-project-secret-key`
 
-Generate application secrets using cryptographically secure random values. `encryption-key` must be 64 hexadecimal characters. Use a strong unique password for the initial administrator. Langfuse project public and secret keys must use the `pk-lf-` and `sk-lf-` prefixes. The `seaweedfs_s3_config` property must be valid SeaweedFS IAM JSON with credentials matching `s3-user` and `s3-password`, and permissions limited to the Langfuse bucket operations.
+The script generates cryptographically random values. `encryption-key` is 64 hexadecimal characters. The SeaweedFS IAM config matches the generated S3 access credentials and is used only by the bundled Langfuse object store. The initial owner password is supplied interactively and never written to the repository.
 
 The chart initializes the first organization, project, and owner from these values, then disables public sign-up. Do not commit this secret or its values to Git. If the AWS secret is absent, the ExternalSecret remains not ready and Langfuse will not become healthy.
 
@@ -40,7 +50,7 @@ The Langfuse web UI has its own authentication. Public sign-up is disabled and t
 
 ## Validation
 
-After prerequisites and the Argo CD Application are synced:
+After the prerequisite secret exists and the Argo CD Application is synced:
 
 ```bash
 kubectl get pods -n langfuse
