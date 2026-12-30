@@ -171,6 +171,8 @@ s3:
     rootUserSecretKey: s3-user
     rootPasswordSecretKey: s3-password
   allInOne:
+    s3:
+      existingConfigSecret: langfuse
     data:
       type: persistentVolumeClaim
       size: 10Gi
