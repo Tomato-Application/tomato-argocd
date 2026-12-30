@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-langfuse
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: tomato-platform
+  sources:
+    - repoURL: https://langfuse.github.io/langfuse-k8s
+      chart: langfuse
+      # Pin the immediately preceding stable chart release after checking its
+      # ClickHouse operator and bundled-store compatibility.
+      targetRevision: 2.4.1
+      helm:
+        releaseName: langfuse
+        valueFiles:
+          - $values/platform/observability/langfuse/dev/values-dev.yaml
+    - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: langfuse
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
