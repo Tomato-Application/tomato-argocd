@@ -11,6 +11,7 @@ spec:
     - https://aws.github.io/eks-charts
     - https://kubernetes-sigs.github.io/external-dns/
     - https://charts.external-secrets.io
+    - https://charts.jetstack.io
     - https://prometheus-community.github.io/helm-charts
     - https://helm.elastic.co
     - https://jaegertracing.github.io/helm-charts
