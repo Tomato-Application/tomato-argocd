@@ -22,6 +22,7 @@ spec:
     - repoURL: https://github.com/Tomato-Application/tomato-argocd.git
       targetRevision: main
       ref: values
+      path: platform/observability/langfuse/dev
   destination:
     server: https://kubernetes.default.svc
     namespace: langfuse
