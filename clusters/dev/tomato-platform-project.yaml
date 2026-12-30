@@ -54,6 +54,8 @@ spec:
       namespace: arc-runners
     - server: https://kubernetes.default.svc
       namespace: agent
+    - server: https://kubernetes.default.svc
+      namespace: cert-manager
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
