@@ -10,7 +10,7 @@ metadata:
 spec:
   project: tomato-platform
   source:
-    repoURL: ghcr.io/clickhouse/clickhouse-operator-helm
+    repoURL: ghcr.io/clickhouse
     chart: clickhouse-operator-helm
     targetRevision: 0.0.9
     helm:
