@@ -9,7 +9,9 @@ This Gateway creates an internal Application Load Balancer in the private subnet
 - Listener is HTTP/80 for the CloudFront VPC Origin to reach over the private VPC path. Public viewer TLS and WAF enforcement belong at CloudFront.
 - ALB listener access is restricted to the Tomato VPC CIDR 10.40.0.0/16; it is not internet reachable.
 - Argo CD backend target group uses HTTPS to the existing Service port 443, with IP targets and HTTPS health checks.
-- Observability HTTPRoutes expose prometheus.yuvaraj.lol, grafana.yuvaraj.lol, elastic.yuvaraj.lol and kibana.yuvaraj.lol through this same Gateway. Cross-namespace service references are limited by ReferenceGrants in monitoring and logging.
+- Current observability HTTPRoutes expose prometheus.yuvaraj.lol, grafana.yuvaraj.lol, elastic.yuvaraj.lol and kibana.yuvaraj.lol through this same Gateway. Cross-namespace service references are limited by ReferenceGrants in monitoring and logging.
+- Planned agent endpoints are agent.yuvaraj.lol (administrator-facing Agent UI) and langfuse.yuvaraj.lol (Langfuse tracing/evaluation UI). Add their HTTPRoutes and ReferenceGrants only after their backend Services, namespaces and ports are deployed and verified.
+- The Agent Router is an internal model-routing service; it is not a browser-facing hostname and must not be exposed through this Gateway.
 - No Route 53 alias is created here. Terraform owns CloudFront, its VPC Origin, WAF, ACM certificate and Route 53 aliases.
 
 ## Ownership

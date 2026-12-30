@@ -2,13 +2,24 @@
 
 This component is the GitOps home for the cluster troubleshooting agent. It is separate from application workloads and is deployed only through Argo CD.
 
+## User-facing access
+
+- Agent UI: https://agent.yuvaraj.lol
+- Langfuse: https://langfuse.yuvaraj.lol
+
+The Agent UI is the administrator-facing frontend. It is distinct from the internal Agent Router, which provides model routing and must not be exposed as a browser-facing endpoint. Langfuse is the agent tracing and evaluation UI.
+
+Both hostnames must use the existing Tomato edge path: Route 53 -> CloudFront -> CloudFront VPC Origin -> internal platform ALB Gateway -> HTTPRoute -> service. Terraform owns CloudFront aliases, ACM certificate coverage and Route 53; Argo CD owns Gateway API HTTPRoutes and Kubernetes services.
+
+These hostnames are the approved endpoint names, not a claim that the UI or Langfuse route is deployed. Add each HTTPRoute only alongside its real, deployed backend Service and validated service port. Do not create placeholder backends or expose the internal ALB publicly.
+
 ## Architecture adapted from the supplied EKS agent workshop
 
 The workshop's Strands, agentgateway, Agent Router, MCP, Langfuse and Nitro Sandbox patterns are reference implementations, not drop-in Tomato manifests. The customer-support tools, Cognito persona policies, DynamoDB configuration, sample ECR image names and workshop Terraform provisioning are intentionally not copied.
 
 Tomato's target request path:
 
-- Administrator -> Agent Gateway (authentication, request limits, tool authorization) -> Strands troubleshooting agent.
+- Administrator -> Agent UI -> Agent Gateway (authentication, request limits, tool authorization) -> Strands troubleshooting agent.
 - Strands agent -> Diagnostic MCP service -> Kubernetes API using a read-only ServiceAccount.
 - Strands agent -> Agent Router -> Amazon Bedrock in us-west-2. The agent itself holds no AWS credentials.
 - Agent, model and tool-call telemetry -> existing OpenTelemetry / Langfuse services.
