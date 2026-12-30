@@ -7,6 +7,16 @@ metadata:
     app.kubernetes.io/part-of: tomato-agent-platform
 automountServiceAccountToken: true
 ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tomato-agent-router
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: tomato-agent-platform
+    app.kubernetes.io/component: agent-router
+automountServiceAccountToken: false
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
