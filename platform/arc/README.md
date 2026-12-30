@@ -58,7 +58,7 @@ For Terraform workflows, continue to use:
 runs-on: tomato-dev-terraform
 ```
 
-Runner pods are ephemeral. The initial runner template does not enable privileged Docker-in-Docker. The app-build scale set establishes a separate runner scheduling and repository-access boundary; it does not by itself provide a container image builder or AWS/ECR permissions. Those must be added separately with a reviewed, least-privilege design before building or publishing images.
+Runner pods are ephemeral. The app-build scale set runs a dedicated Docker Engine-in-Docker sidecar using the pinned Docker Official Image `docker:29.10.2-dind`. The sidecar is privileged, shares only an ephemeral Unix socket volume with the runner, and does not mount the EKS node container-runtime socket. The Terraform scale set is unchanged. Restrict the app-build runner group to `tomato-app`; workflows executing on this scale set can control the privileged Docker daemon. This provides image building only; AWS/ECR publishing permissions remain a separate, least-privilege configuration and are not granted by this change.
 
 ## Network and IAM prerequisites
 
