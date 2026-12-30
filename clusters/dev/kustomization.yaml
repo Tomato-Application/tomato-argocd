@@ -15,7 +15,6 @@ resources:
   - efk-stack.yaml
   - kube-prometheus-stack.yaml
   - jaeger.yaml
-  - cert-manager.yaml
   - clickhouse-operator.yaml
   - langfuse.yaml
   - velero.yaml
