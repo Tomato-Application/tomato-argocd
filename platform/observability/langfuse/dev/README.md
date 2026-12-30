@@ -21,7 +21,8 @@ This is a development baseline, not an HA or production sizing profile. It uses 
 External Secrets Operator reads the AWS Secrets Manager secret `tomato/dev/langfuse` through the existing `tomato-dev-aws-secrets-manager` ClusterSecretStore. Create that secret before syncing the Langfuse Application. It must contain these JSON properties:
 
 - `salt`, `encryption-key`, `nextauth-secret`
-- `postgresql-password`, `clickhouse-password`, `redis-password`
+- `postgresql-password`, `postgres-superuser`, `postgres-database`, `postgres-username`
+- `clickhouse-password`, `redis-password`
 - `s3-user`, `s3-password`, `seaweedfs_s3_config`
 - `init-user-email`, `init-user-password`
 - `init-org-id`, `init-project-id`, `init-project-name`
