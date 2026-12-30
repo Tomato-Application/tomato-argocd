@@ -7,7 +7,8 @@ param(
     [string]$AwsProfile = "tomato-dev",
     [string]$AwsRegion = "us-east-1",
     [string]$SecretName = "tomato/dev/langfuse",
-    [string]$KmsKeyId = "alias/tomato-dev-secrets"
+    [string]$KmsKeyId = "alias/tomato-dev-secrets",
+    [switch]$Overwrite
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,6 +29,17 @@ function New-RandomBase64Url([int]$ByteCount) {
 
 if (-not (Get-Command aws -ErrorAction SilentlyContinue)) {
     throw "AWS CLI is required."
+}
+
+& aws sts get-caller-identity --region $AwsRegion --profile $AwsProfile *> $null
+if ($LASTEXITCODE -ne 0) {
+    throw "AWS profile '$AwsProfile' is not authenticated or cannot call STS."
+}
+
+& aws secretsmanager describe-secret --secret-id $SecretName --region $AwsRegion --profile $AwsProfile *> $null
+$exists = ($LASTEXITCODE -eq 0)
+if ($exists -and -not $Overwrite) {
+    throw "Secret '$SecretName' already exists. Refusing to rotate it. Use -Overwrite only for an intentional, coordinated credential rotation."
 }
 
 $adminPasswordSecure = Read-Host "Set the initial Langfuse owner password" -AsSecureString
@@ -74,14 +86,11 @@ try {
         "init-org-id" = "tomato-dev"
         "init-project-id" = "tomato-agent-platform"
         "init-project-name" = "Tomato Agent Platform"
-        "init-project-public-key" = "pk-lf-$(New-RandomBase64Url 24)"
-        "init-project-secret-key" = "sk-lf-$(New-RandomBase64Url 32)"
+        "init-project-public-key" = "pk-lf-$(New-RandomHex 24)"
+        "init-project-secret-key" = "sk-lf-$(New-RandomHex 32)"
     }
 
     $secretJson = $secret | ConvertTo-Json -Depth 10 -Compress
-    & aws secretsmanager describe-secret --secret-id $SecretName --region $AwsRegion --profile $AwsProfile *> $null
-    $exists = ($LASTEXITCODE -eq 0)
-
     if ($exists) {
         & aws secretsmanager put-secret-value --secret-id $SecretName --secret-string $secretJson --region $AwsRegion --profile $AwsProfile *> $null
     } else {
@@ -94,10 +103,13 @@ try {
 
     Write-Host "Langfuse bootstrap secret is stored at $SecretName in $AwsRegion."
     Write-Host "The initial owner email is $AdminEmail. The password you entered was not printed."
-    Write-Host "Do not run this script again after Langfuse initializes unless you intentionally want to rotate the credentials and understand the application impact."
+    Write-Host "Do not run this script again after Langfuse initializes unless you intentionally want to rotate credentials and understand the application impact."
 }
 finally {
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
     $adminPassword = $null
     $secretJson = $null
+    $secret = $null
+    $seaweedConfig = $null
+    $s3Password = $null
 }
