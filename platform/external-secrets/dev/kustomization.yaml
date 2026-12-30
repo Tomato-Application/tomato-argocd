@@ -3,4 +3,3 @@ kind: Kustomization
 resources:
   - cluster-secret-store.yaml
   - grafana-admin-external-secret.yaml
-  - langfuse-external-secret.yaml
