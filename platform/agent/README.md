@@ -26,6 +26,8 @@ Pod logs may contain sensitive application data. Access to logs is an explicit a
 
 The future Nitro Sandbox is an execution boundary for untrusted generated code, not a substitute for the agent's RBAC or network controls. Sandbox workloads must not receive Kubernetes service-account tokens or AWS credentials.
 
+The separate `tomato-agent-router` ServiceAccount has no Kubernetes RBAC binding and disables automatic Kubernetes API token mounting. EKS Pod Identity associates it with a dedicated IAM role that can invoke only GPT OSS 120B and Claude 3.5 Haiku foundation model ARNs in `us-west-2`. This establishes identity only; it does not deploy a router workload or claim model invocation has been tested.
+
 ## Deployment phases
 
 ### Phase A — GitOps identity and RBAC (this change)
@@ -35,20 +37,26 @@ The future Nitro Sandbox is an execution boundary for untrusted generated code, 
 - Bind the minimum read-only ClusterRole for the initial diagnostic tool set.
 - No agent, MCP, gateway, router or sandbox pods are deployed by this phase.
 
-### Phase B — model and request path
+### Phase B — Agent Router identity (this change)
+
+- Create a dedicated EKS Pod Identity role for the Agent Router in Terraform.
+- Restrict Bedrock invocation to the two approved foundation models in `us-west-2`.
+- Add a separate router ServiceAccount with no Kubernetes API permissions.
+
+### Phase C — model and request path
 
 - Deploy Agent Gateway and Agent Router as separate platform services, using pinned, compatibility-reviewed versions and the existing private platform network boundary.
 - Configure the router for Bedrock in us-west-2; agents must not receive AWS credentials. The router's AWS identity and cross-region permissions must be verified against existing infrastructure before enabling model traffic.
 - Do not create Bedrock resources in Terraform or this repository.
 
-### Phase C — diagnostic services and agent
+### Phase D — diagnostic services and agent
 
 - Build Tomato-specific Strands agent and Diagnostic MCP images in tomato-app, then pin immutable image digests here.
 - Initial MCP tools: get_pods, describe_resource, get_events, get_logs, get_nodes, get_deployments and get_services.
 - Implement Secret existence through a separate metadata-only service; do not expand the agent's Kubernetes Secret RBAC.
 - Reuse the existing tracing/observability services and send agent, model and tool-call spans to Langfuse through the approved OTel path.
 
-### Phase D — isolated execution
+### Phase E — isolated execution
 
 - Add Nitro Sandbox only after verifying EKS runtime support, sandbox-capable node capacity, controller/CRD version alignment and the required AWS prerequisites.
 - Keep the sandbox credential-free and network-restricted. The agent should submit generated diagnostics to the sandbox without forwarding its Kubernetes identity.
@@ -69,6 +77,6 @@ kubectl auth can-i --as=system:serviceaccount:agent:tomato-troubleshooter create
 
 Expected: the first three authorization checks are allowed; Secret listing and pod creation are denied. Also verify Secret get/watch, pod exec and port-forward are denied.
 
-## Why workloads are not enabled in this PR
+## Why workloads are not enabled in this change
 
 The workshop archive contains sample source and manifests whose images are built by its own Terraform/CodeBuild workflow. Those ECR images and AWS roles do not exist as Tomato deployment artifacts. Pointing Argo CD at those image names would produce non-pullable workloads; inventing image digests, gateway chart versions or IAM bindings would violate the repository's component onboarding standard. This PR therefore lands the secure Kubernetes identity boundary first. The next workload PR must include Tomato-owned image builds, pinned upstream versions, validated Bedrock routing identity and service-specific NetworkPolicies before enabling pods.
