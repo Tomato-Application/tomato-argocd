@@ -1,0 +1,184 @@
+# Dev-only Langfuse baseline. All credentials are sourced from AWS Secrets
+# Manager through External Secrets Operator; never place generated secrets here.
+global:
+  defaultStorageClass: gp3
+
+langfuse:
+  replicas: 1
+  image:
+    pullPolicy: IfNotPresent
+  nextauth:
+    url: https://langfuse.yuvaraj.lol
+    secret:
+      secretKeyRef:
+        name: langfuse
+        key: nextauth-secret
+  salt:
+    secretKeyRef:
+      name: langfuse
+      key: salt
+  encryptionKey:
+    secretKeyRef:
+      name: langfuse
+      key: encryption-key
+  features:
+    telemetryEnabled: false
+    signUpDisabled: true
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  additionalEnv:
+    - name: LANGFUSE_INIT_ORG_ID
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-org-id
+    - name: LANGFUSE_INIT_ORG_NAME
+      value: Tomato
+    - name: LANGFUSE_INIT_PROJECT_ID
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-project-id
+    - name: LANGFUSE_INIT_PROJECT_NAME
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-project-name
+    - name: LANGFUSE_INIT_PROJECT_PUBLIC_KEY
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-project-public-key
+    - name: LANGFUSE_INIT_PROJECT_SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-project-secret-key
+    - name: LANGFUSE_INIT_USER_EMAIL
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-user-email
+    - name: LANGFUSE_INIT_USER_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: langfuse
+          key: init-user-password
+  web:
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+  worker:
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+
+postgresql:
+  deploy: true
+  auth:
+    username: langfuse
+    database: langfuse
+    existingSecret: langfuse
+    secretKeys:
+      adminPasswordKey: postgresql-password
+      userPasswordKey: postgresql-password
+  settings:
+    existingSecret: langfuse
+  userDatabase:
+    existingSecret: langfuse
+  storage:
+    requestedSize: 8Gi
+    className: gp3
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+redis:
+  deploy: true
+  auth:
+    existingSecret: langfuse
+    existingSecretPasswordKey: redis-password
+    usersExistingSecret: langfuse
+  dataStorage:
+    enabled: true
+    requestedSize: 4Gi
+    className: gp3
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+clickhouse:
+  deploy: true
+  # Argo CD renders Helm templates without live cluster CRD discovery.
+  crdCheck: false
+  auth:
+    existingSecret: langfuse
+    existingSecretKey: clickhouse-password
+  cluster:
+    replicas: 1
+    storage:
+      size: 20Gi
+      className: gp3
+    resources:
+      requests:
+        cpu: "1"
+        memory: 2Gi
+      limits:
+        cpu: "1"
+        memory: 3Gi
+  keeper:
+    enabled: true
+    replicas: 1
+    storage:
+      size: 5Gi
+      className: gp3
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+s3:
+  deploy: true
+  bucket: langfuse
+  region: us-east-1
+  forcePathStyle: true
+  auth:
+    existingSecret: langfuse
+    rootUserSecretKey: s3-user
+    rootPasswordSecretKey: s3-password
+  allInOne:
+    data:
+      type: persistentVolumeClaim
+      size: 10Gi
+      storageClass: gp3
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
