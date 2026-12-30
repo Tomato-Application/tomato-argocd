@@ -13,7 +13,7 @@ spec:
       kind: Service
       name: langfuse-web
 ---
-apiVersion: gateway.networking.k8s.aws/v1
+apiVersion: gateway.k8s.aws/v1
 kind: TargetGroupConfiguration
 metadata:
   name: langfuse-web
