@@ -21,6 +21,14 @@ template:
         image: ghcr.io/actions/actions-runner:2.339.0
         command:
           - /home/runner/run.sh
+        env:
+          - name: DOCKER_HOST
+            value: unix:///var/run/docker.sock
+          - name: RUNNER_WAIT_FOR_DOCKER_IN_SECONDS
+            value: "120"
+        volumeMounts:
+          - name: docker-sock
+            mountPath: /var/run
         resources:
           requests:
             cpu: 500m
@@ -28,3 +36,25 @@ template:
           limits:
             cpu: "2"
             memory: 4Gi
+      - name: docker
+        image: docker:29.10.2-dind
+        args:
+          - dockerd
+          - --host=unix:///var/run/docker.sock
+          - --group=123
+        securityContext:
+          privileged: true
+        startupProbe:
+          exec:
+            command:
+              - docker
+              - info
+          initialDelaySeconds: 0
+          failureThreshold: 24
+          periodSeconds: 5
+        volumeMounts:
+          - name: docker-sock
+            mountPath: /var/run
+    volumes:
+      - name: docker-sock
+        emptyDir: {}
