@@ -21,7 +21,7 @@ The following immutable ECR artifacts were successfully published by the `tomato
 - Agent UI: `864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui@sha256:d92f9431149e0e4e9582f9feac489db98aee36f2537aafd7d3ea627f61912659`
 - Source tag for both: `97ad35f6a47b0fb6bf195c6dd5b52235f504a1a7`
 
-These are artifact references only. They are not deployed by this change. Do not add an Agent UI HTTPRoute or expose the Agent Router until the authenticated Agent Gateway and the approved IAM Identity Center-backed administrator sign-in flow are implemented and validated. The Router must remain an internal service behind the gateway; the UI must not provide a direct unauthenticated path to it.
+The dev workload manifests pin these immutable artifacts by digest. The Agent UI is exposed only through the existing platform Gateway at `agent.yuvaraj.lol`; it proxies API calls to the authenticated Agent Gateway. The Agent Router remains an internal ClusterIP service and has no HTTPRoute of its own.
 
 ## Architecture adapted from the supplied EKS agent workshop
 
@@ -51,23 +51,24 @@ The separate `tomato-agent-router` ServiceAccount has no Kubernetes RBAC binding
 
 ## Deployment phases
 
-### Phase A — GitOps identity and RBAC (this change)
+### Phase A — GitOps identity and RBAC (deployed)
 
 - Create the agent namespace.
 - Create the troubleshooting ServiceAccount.
 - Bind the minimum read-only ClusterRole for the initial diagnostic tool set.
 - No agent, MCP, gateway, router or sandbox pods are deployed by this phase.
 
-### Phase B — Agent Router identity (this change)
+### Phase B — Agent Router identity (deployed)
 
 - Create a dedicated EKS Pod Identity role for the Agent Router in Terraform.
 - Restrict Bedrock invocation to the two approved foundation models in `us-west-2`.
 - Add a separate router ServiceAccount with no Kubernetes API permissions.
 
-### Phase C — model and request path
+### Phase C — authenticated UI, Gateway and Router (this change)
 
-- Deploy Agent Gateway and Agent Router as separate platform services, using pinned, compatibility-reviewed versions and the existing private platform network boundary.
-- Configure the router for Bedrock in us-west-2; agents must not receive AWS credentials. The router's AWS identity and cross-region permissions must be verified against existing infrastructure before enabling model traffic.
+- Deploy the UI, authenticated Gateway and internal Router using verified ECR image digests.
+- Route `agent.yuvaraj.lol` only to the UI. The UI proxies requests to the Gateway; the Gateway validates Cognito ID tokens and forwards authorized requests to the Router.
+- Keep the Router private and use its dedicated Pod Identity role for Bedrock in us-west-2. Verify model invocation separately; STS identity alone does not prove model access.
 - Do not create Bedrock resources in Terraform or this repository.
 
 ### Phase D — diagnostic services and agent
