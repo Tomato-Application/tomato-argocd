@@ -1,0 +1,19 @@
+apiVersion: gateway.k8s.aws/v1
+kind: TargetGroupConfiguration
+metadata:
+  name: tomato-agent-ui
+  namespace: agent
+spec:
+  targetReference:
+    group: ""
+    kind: Service
+    name: tomato-agent-ui
+  defaultConfiguration:
+    targetType: ip
+    protocol: HTTP
+    healthCheckConfig:
+      healthCheckProtocol: HTTP
+      healthCheckPath: /healthz
+      healthCheckPort: traffic-port
+      matcher:
+        httpCode: "200"

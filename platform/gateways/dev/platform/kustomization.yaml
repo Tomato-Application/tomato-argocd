@@ -10,3 +10,4 @@ resources:
   - tracing-routes.yaml
   - langfuse-route.yaml
   - agent-route.yaml
+  - agent-target-group-configuration.yaml
