@@ -1,0 +1,13 @@
+# Verified immutable dev image references produced by tomato-app CI.
+# Informational lock record only; this file is not a Kubernetes manifest.
+source:
+  repository: Tomato-Application/tomato-app
+  git_tag: "97ad35f6a47b0fb6bf195c6dd5b52235f504a1a7"
+  published_at: "2026-12-31"
+images:
+  agent-router:
+    repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router"
+    digest: "sha256:79f44ad11ad17be15c3342f6eba33778fcec3dd51f97cbbe40476555342087b4"
+  agent-ui:
+    repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui"
+    digest: "sha256:d92f9431149e0e4e9582f9feac489db98aee36f2537aafd7d3ea627f61912659"
