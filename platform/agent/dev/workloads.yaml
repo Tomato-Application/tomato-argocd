@@ -1,0 +1,213 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-agent-router
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-router
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-agent-router
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-agent-router
+        app.kubernetes.io/part-of: tomato-agent-platform
+    spec:
+      serviceAccountName: tomato-agent-router
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: router
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:79f44ad11ad17be15c3342f6eba33778fcec3dd51f97cbbe40476555342087b4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+            - name: DEPLOYMENT_ENVIRONMENT
+              value: dev
+            - name: LANGFUSE_OTEL_ENDPOINT
+              value: http://langfuse-web.langfuse.svc.cluster.local:3000/api/public/otel/v1/traces
+          envFrom:
+            - secretRef:
+                name: tomato-agent-router-langfuse
+                optional: true
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-agent-gateway
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-gateway
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-agent-gateway
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-agent-gateway
+        app.kubernetes.io/part-of: tomato-agent-platform
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-gateway@sha256:88e6c12f92bcc39b0ff5e3d60f2fd911398f17f6c510385695c9fbe9f36c8469
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+            - name: COGNITO_ISSUER
+              value: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_NYqK3xkbc
+            - name: COGNITO_CLIENT_ID
+              value: 70i98b1livtbqacffbfodvf4ml
+            - name: COGNITO_IDENTITY_PROVIDER
+              value: TomatoIdentityCenter
+            - name: COGNITO_FEDERATED_GROUP
+              value: us-east-1_NYqK3xkbc_TomatoIdentityCenter
+            - name: AGENT_ROUTER_URL
+              value: http://tomato-agent-router.agent.svc.cluster.local:8080/v1/chat/completions
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-agent-ui
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-ui
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-agent-ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-agent-ui
+        app.kubernetes.io/part-of: tomato-agent-platform
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ui
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui@sha256:f507134f2fdc4eb2d195082d111b7c453b688dcdc570b3be52729bccaed17a51
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
