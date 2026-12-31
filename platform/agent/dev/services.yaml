@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-agent-router
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-router
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-agent-router
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-agent-gateway
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-gateway
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-agent-gateway
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-agent-ui
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-agent-ui
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-agent-ui
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP

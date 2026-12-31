@@ -3,3 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - rbac.yaml
+  - workloads.yaml
+  - services.yaml
+  - router-langfuse-secret.yaml
