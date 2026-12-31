@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: router
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:79f44ad11ad17be15c3342f6eba33778fcec3dd51f97cbbe40476555342087b4
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:3705bd3817f595006bf46018fafde8abafaa6be8cdcd08f223c3e0f66f38a520
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
