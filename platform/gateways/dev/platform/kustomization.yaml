@@ -9,3 +9,4 @@ resources:
   - observability-target-groups.yaml
   - tracing-routes.yaml
   - langfuse-route.yaml
+  - agent-route.yaml
