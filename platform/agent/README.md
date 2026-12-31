@@ -13,6 +13,16 @@ Both hostnames must use the existing Tomato edge path: Route 53 -> CloudFront ->
 
 These hostnames are the approved endpoint names, not a claim that the UI or Langfuse route is deployed. Add each HTTPRoute only alongside its real, deployed backend Service and validated service port. Do not create placeholder backends or expose the internal ALB publicly.
 
+## Verified dev image artifacts
+
+The following immutable ECR artifacts were successfully published by the `tomato-app` app-build workflow on 2026-12-31. Their references are recorded in `dev/images.lock.yaml` for traceability:
+
+- Agent Router: `864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:79f44ad11ad17be15c3342f6eba33778fcec3dd51f97cbbe40476555342087b4`
+- Agent UI: `864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui@sha256:d92f9431149e0e4e9582f9feac489db98aee36f2537aafd7d3ea627f61912659`
+- Source tag for both: `97ad35f6a47b0fb6bf195c6dd5b52235f504a1a7`
+
+These are artifact references only. They are not deployed by this change. Do not add an Agent UI HTTPRoute or expose the Agent Router until the authenticated Agent Gateway and the approved IAM Identity Center-backed administrator sign-in flow are implemented and validated. The Router must remain an internal service behind the gateway; the UI must not provide a direct unauthenticated path to it.
+
 ## Architecture adapted from the supplied EKS agent workshop
 
 The workshop's Strands, agentgateway, Agent Router, MCP, Langfuse and Nitro Sandbox patterns are reference implementations, not drop-in Tomato manifests. The customer-support tools, Cognito persona policies, DynamoDB configuration, sample ECR image names and workshop Terraform provisioning are intentionally not copied.
