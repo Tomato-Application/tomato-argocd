@@ -2,12 +2,12 @@
 # Informational lock record only; workloads pin these same digests directly.
 source:
   repository: Tomato-Application/tomato-app
-  git_tag: "8d38cf9ef128bba61d9bdab1b7cbfa2f7c69e194"
+  git_tag: "52ca269c481e6cb1259f8c8d7540b51d98e18931"
   published_at: "2026-12-31"
 images:
   agent-router:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router"
-    digest: "sha256:3705bd3817f595006bf46018fafde8abafaa6be8cdcd08f223c3e0f66f38a520"
+    digest: "sha256:bc3062c80cd56930175e2c9f9c7910f5bd2d41613d8eab580c2a581b654a4057"
   agent-ui:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui"
     digest: "sha256:f507134f2fdc4eb2d195082d111b7c453b688dcdc570b3be52729bccaed17a51"
