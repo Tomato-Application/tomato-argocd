@@ -8,7 +8,7 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tomato-platform
 spec:
-  image: rabbitmq:4.3.4
+  image: rabbitmq:4.4.1
   replicas: 1
   service:
     type: ClusterIP

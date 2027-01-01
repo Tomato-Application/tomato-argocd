@@ -11,7 +11,7 @@ The broker is intentionally internal: its service is ClusterIP-only in `rabbitmq
 ## Version and compatibility decision
 
 - RabbitMQ Cluster Operator: `v2.23.2`, pinned to the upstream release tag and container image.
-- RabbitMQ server: `4.3.4`, pinned explicitly in the RabbitmqCluster resource.
+- RabbitMQ server: `4.4.1`, pinned explicitly in the RabbitmqCluster resource. It is the immediately preceding stable server release to `4.4.2`.
 - Operator v2.23.2 is the immediately preceding stable release to v2.23.3. The v2.23.3 release notes explicitly warn that upgrading the operator can roll RabbitMQ StatefulSet pods; keeping the previous release avoids taking that newer change in this initial deployment.
 - Upstream requires Kubernetes 1.31 or later, but documents testing only through Kubernetes 1.32. Tomato dev is Kubernetes 1.36, outside the published test range. This deployment is therefore best-effort on 1.36 and must be validated in-cluster before production promotion.
 - Operator releases 2.20+ require cert-manager; the dev cert-manager Application is already part of the cluster GitOps configuration.
@@ -26,7 +26,7 @@ The operator source is consumed from the upstream `v2.23.2` tag through a Kustom
 - Service type: `ClusterIP`; no public or internet-facing listener.
 - Replicas: 1 (dev environment).
 - Persistence: 8 GiB on the existing encrypted `gp3` EBS StorageClass.
-- RabbitMQ image: `rabbitmq:4.3.4`.
+- RabbitMQ image: `rabbitmq:4.4.1`.
 - Credentials: External Secrets Operator materializes the operator's expected default-user Secret from AWS Secrets Manager. Credential values are not committed to Git.
 
 The single-node dev configuration is not a production availability design. Production must receive a separate capacity, quorum, disruption, backup and recovery review.
@@ -79,5 +79,6 @@ Review upstream release notes before every operator or RabbitMQ server upgrade. 
 
 - [RabbitMQ Cluster Operator installation and compatibility](https://www.rabbitmq.com/kubernetes/operator/install-operator)
 - [RabbitMQ Cluster Operator v2.23.2 release](https://github.com/rabbitmq/cluster-operator/releases/tag/v2.23.2)
+- [RabbitMQ server 4.4.1 release](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.1)
 - [External admin Secret example](https://github.com/rabbitmq/cluster-operator/tree/v2.23.2/docs/examples/external-admin-secret-credentials)
 - [RabbitMQ Cluster Operator usage](https://www.rabbitmq.com/kubernetes/operator/using-operator)
