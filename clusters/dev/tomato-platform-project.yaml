@@ -56,6 +56,8 @@ spec:
       namespace: agent
     - server: https://kubernetes.default.svc
       namespace: cert-manager
+    - server: https://kubernetes.default.svc
+      namespace: rabbitmq-system
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace

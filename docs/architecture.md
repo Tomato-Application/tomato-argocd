@@ -5,7 +5,7 @@
 | Layer | Source of truth | Responsibility |
 |---|---|---|
 | AWS foundation | `tomato-infrastructure` | VPC, subnets, routing, NAT, EKS control plane, baseline managed node group, AWS IAM, KMS and AWS/EKS-managed add-ons |
-| Kubernetes platform | `tomato-argocd` | Argo CD, Karpenter, ARC, AWS Load Balancer Controller, ExternalDNS, External Secrets, observability and Velero |
+| Kubernetes platform | `tomato-argocd` | Argo CD, Karpenter, ARC, AWS Load Balancer Controller, ExternalDNS, External Secrets, observability, RabbitMQ and Velero |
 | Application source | `tomato-app` | Services, shared libraries, Docker build contexts and source code |
 | Application deployment | `tomato-argocd` | Helm chart references, values, ApplicationSets and environment-specific desired state |
 
@@ -41,6 +41,7 @@ The following components are architectural responsibilities, not an instruction 
 | External Secrets | Sync external secret stores into Kubernetes | Secret backend, IAM scope, encryption and refresh policy |
 | ARC | Ephemeral GitHub Actions runners | GitHub App/PAT strategy, runner groups, IAM, private egress and bootstrap sequencing |
 | Observability | Metrics, dashboards, logs and alerting | Stack selection, retention, storage, resource sizing and access |
+| RabbitMQ | Internal application message broker | Pinned Cluster Operator/server versions, cert-manager, namespace-scoped secret access, encrypted persistent storage, queue contract and K8s compatibility validation |
 | Velero | Kubernetes backup/restore | Backup scope, object storage, IAM, encryption and restore tests |
 
 ## Environment separation
