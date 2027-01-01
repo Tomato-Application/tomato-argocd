@@ -9,6 +9,7 @@ resources:
   - arc-oci-repository.yaml
   - aws-load-balancer-controller.yaml
   - platform-gateway.yaml
+  - application-gateway.yaml
   - karpenter.yaml
   - external-dns.yaml
   - arc-controller.yaml
