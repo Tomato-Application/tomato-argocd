@@ -2,18 +2,18 @@
 # Informational lock record only; workloads pin these same digests directly.
 source:
   repository: Tomato-Application/tomato-app
-  git_tag: "52ca269c481e6cb1259f8c8d7540b51d98e18931"
-  published_at: "2026-12-31"
+  git_tag: "97c48cd67647c77153a3be204a84df865e1267a2"
+  published_at: "2027-01-01"
 images:
   agent-router:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router"
-    digest: "sha256:bc3062c80cd56930175e2c9f9c7910f5bd2d41613d8eab580c2a581b654a4057"
+    digest: "sha256:6ebda35f26e64d420e9e0db33f0f48b7511201a8464a364fa4752c6b83b2860c"
   agent-ui:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui"
-    digest: "sha256:f507134f2fdc4eb2d195082d111b7c453b688dcdc570b3be52729bccaed17a51"
+    digest: "sha256:6815bb6bc033545fc6326aff021501b2d7fc69340efde1ca27aaf37ccc693bac"
   agent-gateway:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-gateway"
-    digest: "sha256:88e6c12f92bcc39b0ff5e3d60f2fd911398f17f6c510385695c9fbe9f36c8469"
+    digest: "sha256:88b97cbea3f542f406b8e59418fb2c8de588c5df142093569bfd95126d374d6a"
   troubleshooting-agent:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/troubleshooting-agent"
     digest: "sha256:cdc1e2657de9f4a53a2ca7e040ff0143e8c14fd07d770db0492f9c68108fdb12"
