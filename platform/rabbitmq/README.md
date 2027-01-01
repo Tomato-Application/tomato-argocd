@@ -1,7 +1,6 @@
 # RabbitMQ
 
 ## Purpose and ownership
-
 RabbitMQ is the dev environment's internal message broker for the Tomato services. The RabbitMQ Cluster Operator and RabbitmqCluster custom resource are deployed and reconciled by Argo CD. Terraform remains responsible only for AWS infrastructure and IAM prerequisites.
 
 The broker is intentionally internal: its service is ClusterIP-only in `rabbitmq-system`. Application clients connect using:
@@ -10,13 +9,13 @@ The broker is intentionally internal: its service is ClusterIP-only in `rabbitmq
 
 ## Version and compatibility decision
 
-- RabbitMQ Cluster Operator: `v2.23.2`, pinned to the upstream release tag and container image.
+- RabbitMQ Cluster Operator: `v2.23.2`, pinned to the upstream release tag and its corresponding GHCR image tag `2.23.2` (the container tag does not include the leading `v`).
 - RabbitMQ server: `4.4.1`, pinned explicitly in the RabbitmqCluster resource. It is the immediately preceding stable server release to `4.4.2`.
 - Operator v2.23.2 is the immediately preceding stable release to v2.23.3. The v2.23.3 release notes explicitly warn that upgrading the operator can roll RabbitMQ StatefulSet pods; keeping the previous release avoids taking that newer change in this initial deployment.
 - Upstream requires Kubernetes 1.31 or later, but documents testing only through Kubernetes 1.32. Tomato dev is Kubernetes 1.36, outside the published test range. This deployment is therefore best-effort on 1.36 and must be validated in-cluster before production promotion.
 - Operator releases 2.20+ require cert-manager; the dev cert-manager Application is already part of the cluster GitOps configuration.
 
-The operator source is consumed from the upstream `v2.23.2` tag through a Kustomize remote base. The overlay pins the operator image to `ghcr.io/rabbitmq/cluster-operator:v2.23.2`; it does not use the upstream `latest` image value.
+The operator source is consumed from the upstream `v2.23.2` tag through a Kustomize remote base. The overlay pins the operator image to `ghcr.io/rabbitmq/cluster-operator:2.23.2`, matching the upstream v2.23.2 GHCR release manifest. It does not use the upstream `latest` image value.
 
 ## Dev configuration
 
