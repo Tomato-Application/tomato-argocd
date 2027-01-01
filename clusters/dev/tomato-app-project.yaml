@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: tomato-app-dev
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-app
+spec:
+  description: Tomato application workloads in the dev cluster
+  sourceRepos:
+    - https://github.com/Tomato-Application/tomato-argocd.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: tomato-app
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
