@@ -4,6 +4,7 @@ resources:
   - tomato-platform-project.yaml
   - tomato-app-project.yaml
   - tomato-app-namespace.yaml
+  - tomato-app-secret-store.yaml
   - arc-oci-repository.yaml
   - aws-load-balancer-controller.yaml
   - platform-gateway.yaml
