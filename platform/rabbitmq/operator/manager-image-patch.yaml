@@ -8,5 +8,5 @@ spec:
     spec:
       containers:
         - name: operator
-          image: ghcr.io/rabbitmq/cluster-operator:v2.23.2
+          image: rabbitmqoperator/cluster-operator:2.23.2
           imagePullPolicy: IfNotPresent
