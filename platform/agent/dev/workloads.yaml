@@ -118,8 +118,8 @@ spec:
               value: TomatoIdentityCenter
             - name: COGNITO_FEDERATED_GROUP
               value: us-east-1_NYqK3xkbc_TomatoIdentityCenter
-            - name: AGENT_ROUTER_URL
-              value: http://tomato-agent-router.agent.svc.cluster.local:8080/v1/chat/completions
+            - name: TROUBLESHOOTING_AGENT_URL
+              value: http://tomato-troubleshooting-agent.agent.svc.cluster.local:8080/v1/chat/completions
           startupProbe:
             httpGet:
               path: /healthz
@@ -221,3 +221,141 @@ spec:
           emptyDir: {}
         - name: nginx-run
           emptyDir: {}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-troubleshooting-agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-troubleshooting-agent
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-troubleshooting-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-troubleshooting-agent
+        app.kubernetes.io/part-of: tomato-agent-platform
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: troubleshooting-agent
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/troubleshooting-agent@sha256:cdc1e2657de9f4a53a2ca7e040ff0143e8c14fd07d770db0492f9c68108fdb12
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+            - name: DIAGNOSTIC_MCP_URL
+              value: http://tomato-diagnostic-mcp.agent.svc.cluster.local:8080/mcp
+            - name: AGENT_ROUTER_URL
+              value: http://tomato-agent-router.agent.svc.cluster.local:8080/v1/chat/completions
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-diagnostic-mcp
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-diagnostic-mcp
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-diagnostic-mcp
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-diagnostic-mcp
+        app.kubernetes.io/part-of: tomato-agent-platform
+    spec:
+      serviceAccountName: tomato-troubleshooter
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: diagnostic-mcp
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/diagnostic-mcp@sha256:04a941c1816fccf7e7945d6c3a98f584a905f11ef6e10861209ae90165657446
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "8080"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

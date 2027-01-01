@@ -14,3 +14,9 @@ images:
   agent-gateway:
     repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-gateway"
     digest: "sha256:88e6c12f92bcc39b0ff5e3d60f2fd911398f17f6c510385695c9fbe9f36c8469"
+  troubleshooting-agent:
+    repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/troubleshooting-agent"
+    digest: "sha256:cdc1e2657de9f4a53a2ca7e040ff0143e8c14fd07d770db0492f9c68108fdb12"
+  diagnostic-mcp:
+    repository: "864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/diagnostic-mcp"
+    digest: "sha256:04a941c1816fccf7e7945d6c3a98f584a905f11ef6e10861209ae90165657446"

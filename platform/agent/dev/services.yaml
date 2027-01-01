@@ -51,3 +51,39 @@ spec:
       port: 8080
       targetPort: http
       protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-troubleshooting-agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-troubleshooting-agent
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-troubleshooting-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-diagnostic-mcp
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: tomato-diagnostic-mcp
+    app.kubernetes.io/part-of: tomato-agent-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-diagnostic-mcp
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
