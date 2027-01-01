@@ -1,0 +1,27 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: tomato-rabbitmq
+  namespace: rabbitmq-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+spec:
+  image: rabbitmq:4.3.4
+  replicas: 1
+  service:
+    type: ClusterIP
+  persistence:
+    storage: 8Gi
+    storageClassName: gp3
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  secretBackend:
+    externalSecret:
+      name: tomato-rabbitmq-default-user

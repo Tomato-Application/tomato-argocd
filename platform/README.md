@@ -11,3 +11,7 @@ For each component:
 6. Validate health and operational behavior before promoting to production.
 
 Do not add a component to the root sync simply by creating a folder. Enable it through an explicit reviewed Application.
+
+## Component notes
+
+- RabbitMQ: see [rabbitmq/README.md](rabbitmq/README.md) for the pinned Cluster Operator, dev broker configuration, credentials contract, compatibility caveat and validation procedure.

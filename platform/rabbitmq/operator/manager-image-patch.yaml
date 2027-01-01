@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq-cluster-operator
+  namespace: rabbitmq-system
+spec:
+  template:
+    spec:
+      containers:
+        - name: operator
+          image: ghcr.io/rabbitmq/cluster-operator:v2.23.2
+          imagePullPolicy: IfNotPresent
