@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: router
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:6ebda35f26e64d420e9e0db33f0f48b7511201a8464a364fa4752c6b83b2860c
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-router@sha256:2ddfb791cb7074c4899591cceba0c76ed9b7d806d83caac305c57ab63c127275
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -101,7 +101,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: gateway
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-gateway@sha256:88b97cbea3f542f406b8e59418fb2c8de588c5df142093569bfd95126d374d6a
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-gateway@sha256:648659ee64a8d2b09c3ea0922f4691987ec35c117c2ef0588f8a590d10a1653d
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -177,7 +177,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ui
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui@sha256:6815bb6bc033545fc6326aff021501b2d7fc69340efde1ca27aaf37ccc693bac
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/agent-ui@sha256:ffa80c4508a8eacb6ad96623a5ffb6473fba006e98649eb992dd97b311e12bce
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -251,7 +251,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: troubleshooting-agent
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/troubleshooting-agent@sha256:cdc1e2657de9f4a53a2ca7e040ff0143e8c14fd07d770db0492f9c68108fdb12
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/troubleshooting-agent@sha256:0ac3725c2ef4a5bc963fc07467c62dfa6df429cb2754a13597fd7ebf10adb24f
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -322,7 +322,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: diagnostic-mcp
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/diagnostic-mcp@sha256:04a941c1816fccf7e7945d6c3a98f584a905f11ef6e10861209ae90165657446
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/diagnostic-mcp@sha256:bac33474e30123ac3ecce8bfc5b40b4b9a387a12b0690cc2f79364fa63592c38
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
