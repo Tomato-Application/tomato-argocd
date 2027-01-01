@@ -7,4 +7,5 @@ This directory contains Kubernetes deployment definitions for services whose sou
 - Deploy immutable image digests produced by CI; do not deploy mutable `latest` tags.
 - Use separate dev and production values and promotion controls.
 - Never commit secret values. Reference the approved secret-delivery mechanism.
-- Do not create application resources until the platform foundation and image publication flow are ready.
+- The dev namespace and Argo CD project are bootstrapped by `clusters/dev`.
+- Do not enable application workloads until immutable ECR image digests, namespace-scoped secret access, and the separate application Gateway / CloudFront prerequisites are verified.
