@@ -1,0 +1,21 @@
+apiVersion: gateway.k8s.aws/v1
+kind: LoadBalancerConfiguration
+metadata:
+  name: application-alb
+  namespace: default
+  labels:
+    app.kubernetes.io/part-of: tomato-application
+spec:
+  loadBalancerName: tomato-dev-app-alb
+  scheme: internal
+  ipAddressType: ipv4
+  loadBalancerSubnetsSelector:
+    kubernetes.io/role/internal-elb:
+      - "1"
+  sourceRanges:
+    - 10.40.0.0/16
+  tags:
+    Project: tomato-app
+    Environment: dev
+    ManagedBy: aws-load-balancer-controller
+    Gateway: application
