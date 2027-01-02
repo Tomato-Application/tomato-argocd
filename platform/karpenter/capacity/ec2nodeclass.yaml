@@ -1,0 +1,25 @@
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: tomato-dev
+spec:
+  role: tomato-dev-nodes
+  amiSelectorTerms:
+    - alias: al2023@latest
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: tomato-dev
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: tomato-dev
+  metadataOptions:
+    httpEndpoint: enabled
+    httpProtocolIPv6: disabled
+    httpPutResponseHopLimit: 2
+    httpTokens: required
+  tags:
+    Project: tomato-app
+    Environment: dev
+    Component: karpenter-worker
+    ManagedBy: Karpenter
+    karpenter.sh/discovery: tomato-dev
