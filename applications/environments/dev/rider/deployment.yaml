@@ -43,6 +43,8 @@ spec:
               value: "order_ready_queue"
             - name: REALTIME_SERVICE
               value: "http://tomato-realtime:5004"
+            - name: RESTAURANT_SERVICE
+              value: "http://tomato-restaurantservice:5001"
             - name: UTILS_SERVICE
               value: "http://tomato-paymentservice:5002"
           envFrom:
