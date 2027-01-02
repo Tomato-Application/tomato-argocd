@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: authservice
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/authservice@sha256:d26eb2b2ccc6dc4f80d33079b252b65f9c5c3386edbd86c00262ee1b4d0512d0
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/authservice@sha256:6e97b64f4d10ea71c73130dc5f99ed2aa9a681ff8a9687c8163bbbd11c5af937
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
