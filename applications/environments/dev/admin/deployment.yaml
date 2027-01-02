@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-adminservice
+  namespace: tomato-app
+  labels:
+    app.kubernetes.io/name: tomato-adminservice
+    app.kubernetes.io/part-of: tomato-app
+    app.kubernetes.io/component: admin
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-adminservice
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-adminservice
+    app.kubernetes.io/part-of: tomato-app
+    app.kubernetes.io/component: admin
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: admin
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/adminservice@sha256:3c0ff2275440cab3e3bf1851951f2f4e20b4828bfab5ed17dad9672b1a2f875a
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5006
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "5006"
+            - name: DB_NAME
+              value: "Zomato_Clone"
+          envFrom:
+            - secretRef:
+                name: tomato-adminservice
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL

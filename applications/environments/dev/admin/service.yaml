@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-adminservice
+  namespace: tomato-app
+  labels:
+    app.kubernetes.io/name: tomato-adminservice
+    app.kubernetes.io/part-of: tomato-app
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-adminservice
+  ports:
+    - name: http
+      port: 5006
+      targetPort: http
+      protocol: TCP

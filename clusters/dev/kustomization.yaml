@@ -32,3 +32,7 @@ resources:
   - agent-platform.yaml
   - rabbitmq-operator.yaml
   - rabbitmq.yaml
+  - tomato-dev-admin.yaml
+  - tomato-dev-restaurant.yaml
+  - tomato-dev-rider.yaml
+  - tomato-dev-realtime.yaml
