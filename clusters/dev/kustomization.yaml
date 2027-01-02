@@ -10,6 +10,7 @@ resources:
   - aws-load-balancer-controller.yaml
   - platform-gateway.yaml
   - karpenter.yaml
+  - karpenter-capacity.yaml
   - external-dns.yaml
   - arc-controller.yaml
   - arc-runner-set.yaml
