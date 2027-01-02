@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-riderservice
+  namespace: tomato-app
+  labels:
+    app.kubernetes.io/name: tomato-riderservice
+    app.kubernetes.io/part-of: tomato-app
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-riderservice
+  ports:
+    - name: http
+      port: 5005
+      targetPort: http
+      protocol: TCP
