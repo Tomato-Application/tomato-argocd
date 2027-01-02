@@ -18,18 +18,3 @@ spec:
         - name: tomato-frontend
           namespace: tomato-app
           port: 8080
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: ReferenceGrant
-metadata:
-  name: allow-app-gateway-frontend
-  namespace: tomato-app
-spec:
-  from:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: argocd
-  to:
-    - group: ""
-      kind: Service
-      name: tomato-frontend
