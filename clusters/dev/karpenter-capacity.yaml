@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-karpenter-capacity
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-platform
+spec:
+  project: tomato-platform
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: karpenter
+  source:
+    repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+    targetRevision: main
+    path: platform/karpenter/capacity
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
