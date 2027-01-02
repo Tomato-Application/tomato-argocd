@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
   - load-balancer-configuration.yaml
   - gateway.yaml
-  - frontend-target-group-configuration.yaml
   - frontend-route.yaml
