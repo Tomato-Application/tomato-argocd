@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: paymentservice
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/paymentservice@sha256:95dd5ca45347240bd964ef99d904bf13b3d60df832f4766a2d3f1ffb18de6666f
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/paymentservice@sha256:95dd5ca45347240d964ef99d904bf13b3d60df832f4766a2d3f1ffb18de6666f
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
