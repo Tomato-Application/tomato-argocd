@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/frontend@sha256:22b7e77a34e7d657c42ce2127ba1698ebdd366b7a7b9bd8766cec63b15807c56
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/frontend@sha256:d379606763af4f4c1b76dfdd3bef776b81627fb2ed50a6f699d6138bb8a8a9ed
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

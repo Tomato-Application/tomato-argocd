@@ -4,3 +4,4 @@ resources:
   - load-balancer-configuration.yaml
   - gateway.yaml
   - frontend-route.yaml
+  - auth-route.yaml
