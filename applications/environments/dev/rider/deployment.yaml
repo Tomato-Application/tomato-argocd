@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: rider
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/riderservice@sha256:af362f5d9ab47a74ecfd51a485fbadf709760277867e1956cb25a937b46b7e84
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/riderservice@sha256:82d12cffd5ebbee52c8c791c57dc853d40f7045492e14a20ffe7419b685d73a4
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
