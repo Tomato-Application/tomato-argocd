@@ -43,6 +43,8 @@ spec:
               value: "rider_queue"
             - name: REALTIME_SERVICE
               value: "http://tomato-realtime:5004"
+            - name: UTILS_SERVICE
+              value: "http://tomato-paymentservice:5002"
           envFrom:
             - secretRef:
                 name: tomato-restaurantservice
