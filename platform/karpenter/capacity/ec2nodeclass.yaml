@@ -3,7 +3,7 @@ kind: EC2NodeClass
 metadata:
   name: tomato-dev
 spec:
-  role: tomato-dev-nodes
+  role: tomato-dev-karpenter-node
   amiSelectorTerms:
     - alias: al2023@latest
   subnetSelectorTerms:
