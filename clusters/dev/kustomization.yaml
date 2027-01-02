@@ -36,3 +36,4 @@ resources:
   - tomato-dev-restaurant.yaml
   - tomato-dev-rider.yaml
   - tomato-dev-realtime.yaml
+  - tomato-dev-paymentservice.yaml

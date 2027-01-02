@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tomato-paymentservice
+  namespace: tomato-app
+  labels:
+    app.kubernetes.io/name: tomato-paymentservice
+    app.kubernetes.io/part-of: tomato-app
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tomato-paymentservice
+  ports:
+    - name: http
+      port: 5002
+      targetPort: http
+      protocol: TCP
