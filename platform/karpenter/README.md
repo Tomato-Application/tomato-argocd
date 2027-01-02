@@ -11,12 +11,12 @@ Dynamically provisions and consolidates EC2 worker capacity for workloads that n
 - Namespace: karpenter; service account: karpenter, mapped to the Terraform-managed EKS Pod Identity association.
 
 ## Current scaling status
-The controller is installed, but there is no NodePool or EC2NodeClass in the repository yet. Therefore Karpenter cannot currently provision additional nodes. The three-node managed node group remains the only configured worker capacity pool.
+The controller is installed. The dev NodePool and EC2NodeClass are defined under `platform/karpenter/capacity/` and reconciled by the `tomato-dev-karpenter-capacity` Argo CD Application. The managed node group remains the baseline system capacity pool.
 
 ## Prerequisites before autoscaling
 - Kubernetes NodePool and EC2NodeClass are owned here through Argo CD.
 - AWS IAM role/policy, Pod Identity association, node role/access entry, subnet/security-group discovery tags and AWS prerequisites are owned by tomato-infrastructure.
-- Define allowed instance families/sizes, architecture, zones, on-demand/spot policy, resource limits, disruption budgets and consolidation policy.
+- The dev NodePool allows amd64 Linux, on-demand general-purpose M-family instances (generation 6+; large through 2xlarge) in the three `us-east-1` AZs, with a 32-vCPU / 128-GiB aggregate limit and bounded consolidation.
 - Confirm AWS service quotas and subnet IP capacity.
 - The EKS Managed Node Group remains the baseline capacity pool; Karpenter is an additional capacity provider.
 - Interruption queue integration remains disabled until the corresponding SQS/EventBridge infrastructure is implemented.
@@ -24,7 +24,7 @@ The controller is installed, but there is no NodePool or EC2NodeClass in the rep
 Karpenter provisions capacity only when pods are unschedulable and a matching NodePool/EC2NodeClass exists. It does not react to a general resource-utilization threshold by itself. Pending pods must have requests that can fit the allowed instance types and the NodePool must have remaining limits.
 
 ## Validate
-After the reviewed NodePool/EC2NodeClass is applied, create a controlled test workload with requests that cannot fit on existing nodes. Confirm a new EC2 node joins, the pod schedules, and consolidation/disruption behavior follows the configured budgets.
+After the Argo CD capacity Application is synced, create a controlled test workload with requests that cannot fit on existing nodes. Confirm a new EC2 node joins, the pod schedules, and consolidation/disruption behavior follows the configured budgets.
 
 ## Rollback
 Disable new provisioning through a reviewed NodePool change; drain/replace workloads safely. Do not delete nodes or AWS resources manually as a substitute for the documented process.
