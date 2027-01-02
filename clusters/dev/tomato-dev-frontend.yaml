@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tomato-dev-frontend
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: tomato-app
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  project: tomato-app-dev
+  source:
+    repoURL: https://github.com/Tomato-Application/tomato-argocd.git
+    targetRevision: main
+    path: applications/environments/dev/frontend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tomato-app
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
