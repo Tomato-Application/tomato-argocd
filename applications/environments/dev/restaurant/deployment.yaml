@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: restaurant
-          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/restaurantservice@sha256:a2dfff80a2d809aec47da4d0a395a5eb7d1c5cbf46bd44c0a3ed4ab5a9ad507c
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/restaurantservice@sha256:d8474421faf093dfbe704900657d18016fbb12a67b8bf34a4737401536358717
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
