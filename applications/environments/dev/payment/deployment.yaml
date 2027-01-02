@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomato-paymentservice
+  namespace: tomato-app
+  labels:
+    app.kubernetes.io/name: tomato-paymentservice
+    app.kubernetes.io/part-of: tomato-app
+    app.kubernetes.io/component: payment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tomato-paymentservice
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tomato-paymentservice
+        app.kubernetes.io/part-of: tomato-app
+        app.kubernetes.io/component: payment
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: paymentservice
+          image: 864780126718.dkr.ecr.us-east-1.amazonaws.com/tomato/paymentservice@sha256:95dd5ca45347240bd964ef99d904bf13b3d60df832f4766a2d3f1ffb18de6666f
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5002
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "5002"
+            - name: PAYMENT_QUEUE
+              value: "payment_event"
+            - name: RESTAURANT_SERVICE
+              value: "http://tomato-restaurantservice:5001"
+            - name: FRONTEND_URL
+              value: "https://tomato.yuvaraj.lol"
+          envFrom:
+            - secretRef:
+                name: tomato-paymentservice
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
