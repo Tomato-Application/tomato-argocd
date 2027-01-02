@@ -16,8 +16,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tomato-adminservice
-    app.kubernetes.io/part-of: tomato-app
-    app.kubernetes.io/component: admin
+        app.kubernetes.io/part-of: tomato-app
+        app.kubernetes.io/component: admin
     spec:
       automountServiceAccountToken: false
       securityContext:

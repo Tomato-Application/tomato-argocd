@@ -16,8 +16,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tomato-riderservice
-    app.kubernetes.io/part-of: tomato-app
-    app.kubernetes.io/component: rider
+        app.kubernetes.io/part-of: tomato-app
+        app.kubernetes.io/component: rider
     spec:
       automountServiceAccountToken: false
       securityContext:

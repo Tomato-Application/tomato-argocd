@@ -16,8 +16,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tomato-restaurantservice
-    app.kubernetes.io/part-of: tomato-app
-    app.kubernetes.io/component: restaurant
+        app.kubernetes.io/part-of: tomato-app
+        app.kubernetes.io/component: restaurant
     spec:
       automountServiceAccountToken: false
       securityContext:

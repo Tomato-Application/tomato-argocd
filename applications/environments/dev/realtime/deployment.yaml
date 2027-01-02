@@ -16,8 +16,8 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: tomato-realtime
-    app.kubernetes.io/part-of: tomato-app
-    app.kubernetes.io/component: realtime
+        app.kubernetes.io/part-of: tomato-app
+        app.kubernetes.io/component: realtime
     spec:
       automountServiceAccountToken: false
       securityContext:
