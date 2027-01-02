@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
+  - target-group-configuration.yaml
+  - reference-grant.yaml
